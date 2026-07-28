@@ -822,20 +822,20 @@ By linearizing our systems, we are able to apply the analysis which we have disc
 
 \chapter{Optimal Control and LQR}\label{chap: optimal control}
 
-So far, our study of control theory has given us several ways to create controllers. While each of these methods have proven useful for designing controllers which stabilize our system, none of these offer us any guarantee of optimal performance. Consider for example our study of the PID controller via the root locus method. We are easily able to design this controller to place the dominant poles of the system wherever we desire. If we were to ask: ``How much control effort does such a controller use when subjected to a step response'', the answer is not so simple. It is very hard to design such a controller with an explicit consideration for the amount of control. The same is true for lead-lag controllers, or almost any classical design methodology.
+So far, our study of control theory has given us several ways to create controllers. While each of these methods have proven useful for designing controllers which stabilize our system, none of these offer us any guarantee of optimal performance. Consider, for example, our study of the PID controller via the root locus method. We are easily able to design this controller to place the dominant poles of the system wherever we desire. If we were to ask ``How much control effort does such a controller use when subjected to a step response'', the answer is not so simple. It is very hard to design such a controller with an explicit consideration for the amount of control. The same is true for lead-lag controllers, or almost any classical design methodology.
 
-For some systems, the control effort is not much of a concern. Consider, however, a spacecraft which has limited fuel. In this case, we would be very interested in controlling the system and also minimizing the amount of fuel used! Many other systems are the same. In aerospace systems, there seems to be a huge variety of reasons to care about this: Power draw, actuator limits, part lifespan, etc. Needless to say, the control input is often as important as the stabilizing effects of the controller.
+For some systems, the control effort is not much of a concern. Consider, however, a spacecraft which has limited fuel. In this case, we would be very interested in controlling the system and also minimizing the amount of fuel used! Many other systems are the same. In aerospace systems, there seems to be a huge variety of reasons to care about this: power draw, actuator limits, part lifespan, etc. Needless to say, the control input is often as important as the stabilizing effects of the controller.
 
 With our study of state space modeling, we have gained significant power compared to classical control theory. In the last chapter, we saw that we can place the poles of the system wherever we desire. However, we still lack a rigorous understanding of how we can minimize the control effort for such a system. Additionally, real world systems are complicated. Perhaps having our pole at $-1$ is trivial, but moving it to $-2$ requires so much additional work that it is not worth doing so. Pole placement gives us little ability to make such choices as a designer.
 
-These stringent requirements make it almost essential to develop a framework for optimal control theory. This chapter will not discuss optimal control theory in the context of more general optimization problems. Those problems require more general tools, such as dynamic programming and Pontrayagin's maximum principle. Instead, we will focus on optimal control in the context of controlling linear systems. Leveraging our previous study of \gls{Lagrangian} and \gls{Hamiltonian} dynamics will allow us to study optimal control theory as a natural extension of these ideas in physics.  To begin our study, we will transition our knowledge of classical mechanics into the realm of optimal control.
+These stringent requirements make it almost essential to develop a framework for optimal control theory. This chapter will not discuss optimal control theory in the context of more general optimization problems. Those problems require more general tools, such as dynamic programming and Pontryagin's maximum principle. Instead, we will focus on optimal control in the context of controlling linear systems. Specifically, we will begin our study with purely deterministic systems, for which we can leverage the study of classical mechanics.  Our previous study of \gls{Lagrangian} and \gls{Hamiltonian} dynamics will allow us to study optimal control theory as a natural extension of these ideas in control theory. To begin our study, we will transition our knowledge of classical mechanics into the realm of optimal control.
 
 \section{From Classical Mechanics to Optimal Control}
 The ideas of optimal control are a direct extension of classical mechanics. In fact, optimal control is a generalization of the calculus of variations. As a result, it will be natural to begin our study this way. In optimal control theory, the \gls{Lagrangian} or \gls{Hamiltonian} of our system is not typically representative of the dynamics of the system itself (those properties belong in the $A,B,C,D$ matrices). Instead, these quantities are used to describe a \textit{cost functional}. Such a functional gives a description for how we want to assign a cost to each action in our system. In this formulation, we can place an explicit cost on high control in the system, or on large state values. Then, we use the same exact principles we used for a path of minimum action to find a solution which minimizes the cost subject to this new functional. Such a cost functional typically takes the following form:
 $$J=\varphi[\bm{x}(\tau)]+\int_0^\tau L(\bm{x},\bm{u})dt$$
 Here, $L$ is the familiar \gls{Lagrangian}, though it takes a different form than it did in classical control. The term $\varphi$ is known as a \textit{terminal cost}. It is some function of the final position of the system. If we care about where our system is after some time $\tau$, we can include a terminal cost to place a penalty on certain outcomes. Our explicit goal is to find inputs $\bm{u}$ into the system which minimize the value of this cost functional $J$. In the generic problem, the dynamics of our system can be any non-linear function of the state and the control:
 $$\bm{\dot{x}}=f(\bm{x},\bm{u})$$
-Since $L$ is no longer representing dynamics of the system, it is our job as designers to figure out what it should be. Since we will apply Euler-Lagrange to solve such a system, it's good for $L$ to be twice differentiable, scalar, and bounded from below.
+Since $L$ is no longer representing dynamics of the system, it is our job as designers to figure out what it should be. Since we will apply Euler-Lagrange to solve such a system, it's good for $L$ to be twice differentiable, scalar, and bounded from below. Finally, we can also define a function $V$, which is the \textit{cost-to-go}. It's a function that gives us an expectation of the expected cost from the current state until the end of the control at $\tau$.
 
 \subsubsection{Differences between the Classical and Control Lagrangians}
 Before we move on, it is important that we note the important differences between the \gls{Lagrangian} of classical physics and optimal control theory. The first difference is one we have already hinted at. The \gls{Lagrangian} in classical physics is required to take the form $L=T-U$. In the formalism of optimal control, we decide what $L$ should be to satisfy the particular requirements of our system. Additionally, optimal control problems are not necessarily a fixed boundary problem. In standard \gls{Lagrangian} physics, we had created our variation $\eta$ such that the endpoints were always vanishing. In optimal control, that is not necessarily the case. For example, we can consider an optimization problem where the objective is to minimize the time, in which case the terminal point $\bm{x}(\tau)$ is flexible.
@@ -907,14 +907,29 @@ Depending on the selections of $Q$ and $R$, a different vendor will be the optim
 
 The selection of $Q$ and $R$ is one of the most important things to keep in mind about \gls{lqr} control. Even if the controller is mathematically optimal, you still need to carefully consider the values of $Q$ and $R$ to make sure it meets your needs!
 
-This is another reason to choose \gls{lqr}, as is that it allows for \gls{mimo} systems to be controlled more easily. In larger systems, it may be hard to fine tune the placement of the poles by hand, and changing the poles to guarantee good stability margins for a system can be quite non-intuitive. \Gls{lqr} controllers offer a solution to this dilemma by instead shifting the emphasis to selection of $Q$ and $R$ instead.
+Another reason to choose \gls{lqr} is that it naturally extends to \gls{mimo} systems. In larger systems, it may be hard to fine tune the placement of the poles by hand, and changing the poles to guarantee good stability margins for a system can be quite non-intuitive. \Gls{lqr} controllers offer a solution to this dilemma by instead shifting the emphasis to selection of $Q$ and $R$ instead.
 
-With this basic picture of the \gls{lqr} controller, we can begin formulating the controller in the more general context. We assign $Q$ to be a weighting on the state $\bm{x}$ and $R$ to be a weighting on the control input $\bm{u}$.
+With this basic picture of the \gls{lqr} controller, we can begin formulating the controller in the more general context. We first need to build a cost functional. Remember that our general form is the following:
+$$J=\varphi[\bm{x}(\tau)]+\int_0^\tau L(\bm{x},\bm{u})dt$$
+For the \gls{lqr} problem, we take the terminal cost to be zero. Additionally, we take the limit as $\tau\rightarrow\infty$ for the standard case (this is known as the infinite-horizon problem). Inside of the control \gls{Lagrangian}, we need to assign $Q$ and $R$. We assign $Q$ to be a weighting on the state $\bm{x}$ and $R$ to be a weighting on the control input $\bm{u}$.
 
-Since the values of $\bm{x}$ and $\bm{u}$ may take on negative values, it is best to take the square of their values in order to always get a positive result. Otherwise, negative values may give us a controller that has a negative cost. As such, we define the cost function in the following way:
-$$J=\int_0^\infty(\bm{x}^TQ\bm{x}+\bm{u}^TR\bm{u})dt$$
-We can recognize the quantities $\bm{x}^T\bm{x}$ and $\bm{u}^T\bm{u}$ as the matrix quadratic forms of these variables. Again, this is done to ensure that the cost function is always positive and the accumulated cost is real valued and positive (so long as $Q$ and $R$ and positive semi-definite matrices). Additionally, quadratic functions always have an absolute minimum value, which will guarantee that the \gls{lqr} controller can attain a minimization. Of course, this quadratic form is also useful for simplicity in finding a solution.
-
+Since the values of $\bm{x}$ and $\bm{u}$ may take on negative values, we take the square of their values in order to always get a positive result in the cost functional. No matter what, our cost functional will always be increasing under a change of state or control input. As such, we define the cost function in the following way:\endnote{The inclusion of the 1/2 in the LQR cost functional is completely optional. However, a typical quadratic form in classical mechanics does include it, so it is standard convention to include it.}
+$$J=\frac{1}{2}\int_0^\infty(\bm{x}^TQ\bm{x}+\bm{u}^TR\bm{u})dt$$
+We can recognize the quantities $\bm{x}^T\bm{x}$ and $\bm{u}^T\bm{u}$ as the matrix quadratic forms of these variables. Again, this is done to ensure that the cost function is always positive and the accumulated cost is real valued and positive (so long as $Q$ and $R$ and positive semi-definite matrices). This gives us two other nice properties. First, quadratic functions always have an absolute minimum value, which will guarantee that the \gls{lqr} controller can attain a minimization. Second, when we generate a control \gls{Hamiltonian}, our solution will be simpler since quadratic \glspl{Hamiltonian} have simple solutions (as seen in \autoref{sec:quad hamiltonian}). Physically, squared quantities have the interpretation of energy in signal processing. Thus, the \gls{lqr} solution is the energy-minimizing solution.
+\subsubsection{The LQR Cost-to-go Function}
+The final point to consider is the cost-to-go function, $V$. We can find out the form of this function will look like in the linear quadratic case quite easily. First, we assume that our control will be full state feedback: $$\bm{u}=-K\bm{x}$$
+We can then see that the dynamics of the closed loop system evolve deterministically:
+$$A_{cl}=(A-BK)\quad\bm{\dot{x}}=(A-BK)\bm{x}$$
+Assuming that this closed loop system is stable, the solution for $\bm{x}$ is known:
+$$\bm{x}(t)=e^{A_{cl}t}\bm{x}_0$$
+With these inputs being known, we can substitute then into the \gls{lqr} cost-functional. We get the following:
+$$J=\frac{1}{2}\bm{x}_0^T\left(\int_0^\infty \exp({A^T_{cl}t})(Q+K^TRK)\exp(A_{cl}t)dt\right)\bm{x}_0$$
+Notice that the initial condition $\bm{x}_0$ is arbitrary. We can start $\bm{x}_0$ at some later point along the trajectory and the integral that we calculate will remain exactly identical. Since this initial condition can be changed to whatever we desire, the natural interpretation is that this quantity from the initial time until $t=\infty$ is representative of the cost-to-go. We can take this full integral (which may be computational intractable in general) and give it a generic variable name. We will call it $P$:
+$$P\equiv\int_0^\infty \exp({A^T_{cl}t})(Q+K^TRK)\exp(A_{cl}t)dt$$
+The result is that our cost-to-go is the following:
+$$V(\bm{x}_0)=\frac{1}{2}\bm{x}_0^TP\bm{x}_0$$
+Since the selection of $\bm{x}_0$ was completely arbitrary, we can generalize this to the following:
+$$V(\bm{x})=\frac{1}{2}\bm{x}^TP\bm{x}$$
 \subsection{Solving the LQR Problem}
 Because we are able to formulate the \gls{lqr} problem in terms of cost functional which has a \gls{Lagrangian} and \gls{Hamiltonian} description, we can easily solve the problem using the methodologies we have already developed. For the \gls{lqr} problem, we will focus on a linear time-invariant state space of the following form:
 \begin{gather}
@@ -944,7 +959,7 @@ $$\mathcal{H}=\bm{\lambda}^TA\bm{x}-\frac{1}{2}\bm{\lambda}^TBR^{-1}B^T\bm{\lamb
 At this point, we can write Hamilton's equations for this system. The first one is for the generalized coordinates, $\bm{x}$:
 $$\bm{\dot{x}}=\frac{\partial\mathcal{H}}{\partial \bm{\lambda}}=A\bm{x}-BR^{-1}B^T\bm{\lambda} $$
 \begin{exercise}
-Solve the equation $\bm{u}^*=-R^{-1}B^T\bm{\lambda}$ for $\bm{\lambda}$ and show that the first of Hamilton's equations reproduces the standard system dynamics $A\bm{x}+B\bm{u}$.
+Solve the equation $\bm{u}^*=-R^{-1}B^T\bm{\lambda}$ for $\bm{\lambda}$ and show that the first of Hamilton's equations reproduces the standard system dynamics $\bm{\dot{x}}=A\bm{x}+B\bm{u}$.
 \end{exercise}
 We can solve the second of Hamilton's equations to get the following:\endnote{Note that some terms have become transposed or changed otherwise. A good exercise is to perform these derivations using the tensor notation to see how these arise.}
 $$\bm{\dot{\lambda}}=-\frac{\partial\mathcal{H}}{\partial \bm{x}}=-Q\bm{x}-A^T\bm{\lambda}$$
@@ -958,25 +973,15 @@ $$\bm{\dot{z}}=\begin{bmatrix}
 \end{bmatrix}$$
 This equation is linear in the state/costate vector: $\bm{\dot{z}}=M\bm{z}$. We can verify that the system is indeed \gls{Hamiltonian} by checking the \gls{Hamiltonian} matrix property:
 $$M^TJ+JM=0$$
-Remembering that $J$ is a symplectic matrix, we have the following:
-$$\begin{bmatrix}
-    A&-Q\\-BR^{-1}B^T&-A^T
-\end{bmatrix}^T\begin{bmatrix}
-    0&I\\-I&0
-\end{bmatrix}+\begin{bmatrix}
-    0&I\\-I&0
-\end{bmatrix}\begin{bmatrix}
-    A&-BR^{-1}B^T\\-Q&-A^T
-\end{bmatrix}$$
-Which indeed simplifies to a matrix of all zeros, proving that our matrix $M$ is \gls{Hamiltonian}. We remember that for a \gls{Hamiltonian} matrix, whenever $\sigma$ is an eigenvalue, so is $-\sigma$. For a controller, we want the system to be stable and desire only the eigenvalues of the system which are negative. We remember that the costate can be expressed in terms of the state as:
-$$\lambda_j=\frac{\partial V(\bm{x},t)}{\partial x^j}$$
-In the LQR problem, the cost-to-go function $V$ is another quadratic function of the state. This function takes the form $V=\frac{1}{2}\bm{x}^TP\bm{x}$. As a result, the costate is a linear function of the state itself:
+Remembering that $J$ is a symplectic matrix, it is easy to prove that this simplifies to a matrix of all zeros. This proves that our matrix $M$ is \gls{Hamiltonian}. We remember that for a \gls{Hamiltonian} matrix, whenever $\sigma$ is an eigenvalue, so is $-\sigma$. For a controller, we want the system to be stable and desire only the eigenvalues of the system which have negative real part. Recall from Hamilton-Jacobi theory that costate is the gradient of the cost-to-go (the analog of the classical situtation, where the momentum is the gradient of the action $\bm{p} = \frac{\partial S}{\partial \bm{q}}$):
+\[
+\lambda_j = \frac{\partial V(\bm{x})}{\partial x^j}
+\]
+In the LQR problem, remember that the cost-to-go function $V$ is a quadratic function of the state. This function takes the form $V(\bm{x})=\frac{1}{2}\bm{x}^TP\bm{x}$. As a result, the costate is a linear function of the state itself:\endnote{To restate this fact in the context of the symplectic geometry, our stable solution exists in the \textit{Lagrangian subspace}. In this subspace, the momentum (costate) is necessarily a linear combination of the coordinates (state).}
 $$\bm{\lambda}=P\bm{x}$$
-The matrix $P$ is also constant, meaning that we have the following additional relationship:
+The matrix $P$ is also constant for a \gls{lti} system, meaning that we have the following additional relationship:
 $$\bm{\dot\lambda}=P\bm{\dot x}$$
-In the context of the symplectic geometry, our stable solution exists in the \textit{Lagrangian subspace}. In this subspace, the momentum (costate) is necessarily a linear combination of the coordinates (state). For now, we will accept this as fact. However, we can also prove this critical part of the derivation using the Hamilton-Jacobi Bellman equations which are given in \todo{appendix this}.
-
-Our final step is to create an equality with the costate equations based on this relation. First, we take the relationship of the derivatives:
+Our next step is to create an equality with the costate equations based on this relation. First, we take the relationship of the derivatives:
 $$\bm{\dot\lambda}=P\bm{\dot x}$$
 Now, we substitute in the solution of Hamilton's equations for each of these terms:
 $$-Q\bm{x}-A^T\bm{\lambda}=P(A\bm{x}-BR^{-1}B^T\bm{\lambda} )$$
@@ -989,214 +994,485 @@ We can rearrange this equation slightly to the following:
 \color{boxBlue}\boxed{\color{black}A^TP+PA-PBR^{-1}B^TP+Q=0}\\
 \color{boxBlue}\text{Continuous Algebraic Riccati Equation}
 \end{gather}
-This equation, known as the continuous algebraic Riccati equation, is our final result. While it is famous for being somewhat difficult to solve, we can again leverage the \gls{Hamiltonian} structure to help us solve the equation.
+This equation, known as the \gls{care}, is our final result. Notice that all of the terms in this equation are known aside from $P$. Since $P$ is the matrix that describes the relation between the state and the costate, solving for it will give us the optimal control solution to our problem. We required that our solution is stabilizing, which corresponds to the eigenvalues of the Hamiltonian matrix being negative.
 
+There are two main methods to solve this equation. One method is to develop an iterative algorithm, ensuring that $P$ leads to a stabilizing solution. For the \gls{lqr} controller system, the space is convex and such an iterative algorithm will converge to the stabilizing solution. We may also find an analytical solution to the problem which leverages the \gls{Hamiltonian} structure of the system. The proof of this is shown below:
 
-\section{Hamilton-Jacobi Bellman}
+\begin{proof}{MacFarlane-Potter CARE Solution}\label{proof: LQR solution}
 
+We know that $M$ is a \gls{Hamiltonian} matrix and we require that it's eigenvalues are negative for a stabilizing controller. Therefore, we can set up an eigenvalue problem:
+$$M\bm{\xi}=\mu\bm{\xi}$$
+Here, $\mu$ is used to denote an eigenvalue since $\bm{\lambda}$ represents the costate of the system. Notice that the eigenvectors $\bm{\xi}$ span the entire space. This follows directly from the fact that a controllable and observable system is necessarily full rank (and therefore the eigenvectors span the whole space). We restrict ourselves to only the stable eigenvalues whose real part is negative. Since the matrix $M$ is of size $2n\times2n$, this space of stable eigenvalues has exactly $n$ components. We will consider the set of all stable eigenvectors:
+$$V=[\bm{\xi}_1\cdots\bm\xi_n]$$
+The matrix $V$ is a matrix of size $2n\times n$ (a `tall' matrix). Since we constructed our state as $\bm{z}=\begin{bmatrix}
+    \bm{x}&\bm{\lambda}
+\end{bmatrix}^T$, the top block of this matrix spans the space of stable states. The bottom block spans the space of all stable costates. We can split the matrix $V$ into these components:
+$$V=\begin{bmatrix}
+    V_{11}\\V_{21}
+\end{bmatrix}$$
+Remember that $\bm{\lambda}=P\bm{x}$. Since this relation must hold for the state and costate themselves, it must also necessarily hold for the eigenvectors which span the space. Therefore, we have the following matrix equation:
+$$V_{21}=PV_{11}$$
+We can find the unique stabilizing solution $P$ by solving this matrix equation:
+$$P=V_{21}V_{11}^{-1}$$
+The invertibility of $V_{11}$ is guaranteed by the controllability and observability of the system.
+\end{proof}
+Practical implementations of the \gls{care} typically use a different decomposition instead of the eigenvalue/eigenvector decomposition for numerical stability, but the implementation follows the exact same logic as described in the proof.
 
-\section{LQI Control}
+\begin{exercise}
+Following \autoref{proof: LQR solution}, create a MATLAB/Python script which compares the numerical output of the \texttt{icare}/\verb|solve_continuous_are| functions to the MacFarlane-Potter eigenvalue method (which the reader will create a function). For small state spaces, the results should be identical to numerical precision. In larger state spaces, you may see that eigenvalue decompositions lose numerical stability.
+\end{exercise}
 
-Throw an integral on there for tracking things
+With a solution for the matrix $P$, we have a unique solution to the \gls{lqr} problem. We simply take the equation $\bm{u}^*=-R^{-1}B^T\bm{\lambda}$ and substitute in $\bm{\lambda}=P\bm{x}$. This yields the optimal control solution:
+$$\bm{u}^*=-R^{-1}B^TP\bm{x}$$
+For a \gls{lti} system, all of these matrices are constant. Therefore, we consider the terms $R^{-1}B^TP$ as a single gain matrix $K$, giving us our optimal control solution:
+$$\bm{u}=-K\bm{x}$$
+This control command is the end result of the \gls{lqr} problem. The static gain matrix $K$ is an optimal controller gain for the $Q$ and $R$ matrices we define.
 
+\subsection{Selecting $Q$ and $R$}
+After formulating the basic solution of the \gls{lqr} problem, our attention turns to effectively using the \gls{lqr} in practical control applications. One of the immediate questions is how we can tune the $Q$ and $R$ matrices for good system performance.
 
-\section{Robustness}
+As we have seen in our preliminary development of the LQ cost functional, a high gain on a certain state is representative of a large penalty for values of that state. In the simplest cases, we only consider limiting the value of a state, not it's coupling with any other states. In that case, the $Q$ and $R$ matrices are diagonal. For this case, there is a simple criteria called \textit{Bryson's rule} which is a good starting point. Bryson's rule states the following:
+\begin{gather}
+Q_{ii}=(\text{max acceptable } x_i^2 )^{-1}\\
+R_{ii}=(\text{max acceptable } u_i^2 )^{-1}
+\end{gather}
+Suppose that we have a system where the position should not deviate more than $5$ cm from the equilibrium condition, and the velocity should not exceed $2 $ cm/s. Additionally, our control input should not exceed $5$ N of force. If our state is composed of the position/velocity pair as $\bm{x}=\begin{bmatrix}
+    p&v
+\end{bmatrix}^T$ and we have control along a single dimension ($u=-K\bm{x}$), then the matrices $Q$ and $R$ can be set using Bryson's rule:
+$$Q_{11}=\frac{1}{5^2},\quad Q_{22}=\frac{1}{2^2},\quad R_{11}=\frac{1}{5^2}$$
+One very nice aspect of \gls{lqr} design is that the selection of $Q$ and $R$ matrices are basically invariant to the system dynamics. Those are explicitly considered when synthesizing the gain matrix, but we do not have to worry about them in tuning the controller. As a result, we can change the system dynamics and many results remain nearly unaltered. We can set up a simple MATLAB script that shows this is the case:
+\begin{matlabscript}{Bryson's Rule}
+% set up a simple state space:
+A = [1 0;0 -1];
+B = [1;1];
+C = [1,1];
+D = 0;
+
+% set up system:
+sys = ss(A,B,C,D);
+
+% set up Q and R via Bryson:
+Q = diag([1/25,1/4]);
+R = 1/25;
+
+% Define the time vector and initial conditions
+t = 0:0.1:10; % time from 0 to 10 seconds
+x0 = [1; -3]; % initial state
+
+% find the LQR controller:
+K = lqr(sys, Q, R); % Compute the LQR gain
+
+% Simulate the closed-loop system response (A-BK = A_cl)
+sys_cl = ss(A-B*K, B, C, D); % Closed-loop system
+[y, t, x] = lsim(sys_cl, zeros(size(t)), t, x0); % Simulate response
+
+% plot the result:
+subplot(2,1,1)
+plot(t, x(:,1), 'DisplayName','Position');
+hold on
+plot(t, x(:,2), 'DisplayName','Velocity');
+xlabel('Time (s)');
+ylabel('Output Response');
+title('Closed-Loop System Response');
+legend()
+subplot(2,1,2)
+plot(t, -pagemtimes(K,x'));
+xlabel('Time (s)');
+ylabel('Control Input');
+\end{matlabscript}
+The reader may try running this script, varying the initial conditions or the exact form of the $A$ and $B$ matrices. As long as the system remains observable and controllable, the controller will typically not exceed the limits set by Bryson's rule. Of course, better performance can be achieved through careful tuning, but Bryson's rule is a good starting point for further tuning. As a last note, the selection of $Q$ and $R$ only matters in a relative context. Bryson's rule will often give small values for the matrices (especially when the maximum allowable values are large). Sometimes it is desired to make these larger for numerical stability. So long as all values of the matrices are scaled together, the appropriate relationships are preserved.
+
+\subsubsection{Cross Coupling Matrix}
+There are situations where it is useful to place a coupling between the state and the control. We can update our cost functional to include this term:
+$$J=\frac{1}{2}\int_{0}^\infty(\bm{x}^TQ\bm{x}+\bm{u}^TR\bm{u}+2\bm{x}^TN\bm{u})dt$$
+A cross coupling term like this arises most commonly when we define certain performance metrics that our filter should meet. In a linear system, our performance metrics are typically linear functions of the state and control:
+$$\bm{z}=C\bm{x}+D\bm{u}$$
+This looks a lot like what we consider as a measurement in the standard state space model. The difference is that we \textit{design} $C$ and $D$ to capture important properties instead of having them come from properties of a measurement apparatus. As a basic example, the position state may be very important, and the control input into one of the channels may also be important. We select appropriate values of $C$ and $D$ to make this choice apparent.
+
+Under this design method, our control goal is to minimize the energy associated with the new performance variable, $\bm{z}$. To do that, we consider the quadratic term $\bm{z}^T\bm{z}$:
+$$\bm{z}^T\bm{z}=\begin{bmatrix}
+    C^T\\D^T
+\end{bmatrix}\begin{bmatrix}
+    C&D
+\end{bmatrix}\equiv\begin{bmatrix}Q&N\\N^T&R\end{bmatrix}$$
+Here, the $Q$ and $R$ matrices are the same as those discussed previously. In this context, the coupling matrix $N$ can naturally arise when the multiplication of $C$ and $D$ is non-zero. In such a context, the $C$ and $D$ matrices can be selected in such a way that $Q$ and $R$ roughly satisfy Bryson's rule, and the matrix $N$ will be naturally found to have appropriate values. Otherwise, values of $N$ can be selected by hand to penalize specific coupling between channels.
+
+\section{Tracking \& Disturbance Rejection: LQI}
+Often, we would like to design optimal control pos
+
+\section{Robustness and Margins}
 Uncertain parameters in MATLAB, basic synthesis of Hinf and Mu controllers
+
+\section{Discrete LQR}
+
 
 \section{Optimal Control Design Examples}
 
-\newpage
-\printendnotes
 
+\subsection{Suspension System (MATLAB)}
+Let's consider a simple shock absorber for a car which can be modeled as a 2nd order response. The natural dynamics of the system cause it to return to the equilibrium position $x=0$ after a short time. However, engineers designing the car would like to reduce the natural response time so drivers can feel the car better. To help with this, they have included an active suspension component which can provide a direct force $u$. The engineers desire that the car achieves steady state faster than the natural system while also ensuring the active suspension limits the force production (ideally below $50$ N). The system has the following dynamics:
+$$m\ddot{x}+c\dot{x}+kx=u$$
+The portion of the car in consideration has a mass of $m=250$ kg and the shock absorber has $k=400$ N/m and is critically damped ($\zeta=1$). The new system should stabilize at an equilibrium position of $0.3$ m. The engineers desire an optimal control policy $u$ to achieve this.
 
-
-\chapter{Old LQR Chapter}\label{chap:linear quadratic}
-
-All formulations of optimal control arise from the optimization of some cost function associated with the control problem. These controllers are often regulatory in nature, rather than being tracking algorithms. The most famous among these formulations is the \gls{lqr} controller, which will be the first optimal controller that is discussed here.
-
-\section{LQR Control}
-\Gls{lqr} control is a type of optimal control that is particularly well studied and used. Because of its wide use and simple interpretation, we should start our journey with optimal control here. \Gls{lqr} has come to use because it is easy to change the controller properties, it is quite intuitive, and it guarantees good phase and gain margins for the system. 
-
-The \gls{lqr} control scheme is based on the principles of optimality that we have discussed in \autoref{part: energy mech}. The \gls{lqr} controller is the optimal controller for a linear system. This is the reason that the \gls{lqr} controller is called `linear'. The \gls{lqr} controller also employs a quadratic cost function, which we will see when we derive the mathematical model of the system.
-
-\subsection{The LQ Cost}
-The \gls{lqr} control scheme is quite simple at its base. It has two weighting functions, $Q$ and $R$, which describe the weighting on the state and the weighting on the controller effort, respectively. $Q$ and $R$ determine the optimality conditions of the system.
-
-\begin{example}[The simplest LQR]
-    We can create a simple example to showcase \gls{lqr} control. Let's say you are shopping online for some M4 bolts that you need to build your new control system gadget. You look around and you find the following options as shown in \autoref{tab:LQR explained}:
-\begin{table}[H]
-    \centering
-    \begin{tabular}{c|cl}
-         Vendor&   Shipping Cost&Shipping Time\\\midrule
-         McMasterCarr& 
-     \$35&1 day\\
- Amazon& \$2&3 day\\
- AliExpress& Free&2 weeks
- \end{tabular}
-    \caption{Shipping Time and Cost comparison}
-    \label{tab:LQR explained}
-\end{table}
-
-Depending on your needs, one vendor may be better than another. If you really need to get the bolts by tomorrow, you'd be willing to pay really high shipping costs for McMasterCarr! Conversely, if want to minimize cost, AliExpress will be the optimal choice for you. Mathematically, we can represent this system with a `cost' function, $J$:
-$$J=Q\cdot\mathrm{cost}+R\cdot\mathrm{time}$$
-Depending on the selections of $Q$ and $R$, a different vendor will be the optimal one for you! If $Q$ is high, then there is a high cost associated with the shipping, and we should choose AliExpress to minimize this quantity.
-\end{example}
-
-The selection of $Q$ and $R$ is one of the most important things to keep in mind about \gls{lqr} control. Even if the controller is mathematically optimal, you still need to carefully consider the values of $Q$ and $R$ to make sure it meets your needs!
-
-This is another reason to choose \gls{lqr}, as is that it allows for \gls{mimo} systems to be controlled more easily. In larger systems, it may be hard to fine tune the placement of the poles by hand, and changing the poles to guarantee good stability margins for a system can be quite non-intuitive. \Gls{lqr} controllers offer a solution to this dilemma by instead shifting the emphasis to selection of $Q$ and $R$ instead.
-
-With this basic picture of the \gls{lqr} controller, we can begin formulating the controller in the more general context. We assign $Q$ to be a weighting on the state $\bm{x}$ and $R$ to be a weighting on the control input $\bm{u}$.
-
-Since the values of $\bm{x}$ and $\bm{u}$ may take on negative values, it is best to take the square of their values in order to always get a positive result. Otherwise, negative values may give us a controller that has a negative cost. As such, we define the cost function in the following way:
-$$J=\int_0^\infty(\bm{x}^TQ\bm{x}+\bm{u}^TR\bm{u})dt$$
-We can recognize the quantities $\bm{x}^T\bm{x}$ and $\bm{u}^T\bm{u}$ as the matrix quadratic forms of these variables. Again, this is done to ensure that the cost function is always positive and the accumulated cost is real valued and positive (so long as $Q$ and $R$ and positive semi-definite matrices). Additionally, quadratic functions always have an absolute minimum value, which will guarantee that the \gls{lqr} controller can attain a minimization.
-
-\subsection{Using LQR Control}
-Before we get to the derivation of the \gls{lqr} controller in the next section, I want to show the practical implementation of the \gls{lqr} controller for state space system. I will use a \gls{lqr} controller again in the development of the inverted pendulum in \autoref{chap:inverted pendulum}.
-
-We start with a state space model of the system, which is of the form:
-\begin{align}
-\dot{\bm{x}}=A\bm{x}+B\bm{u}\\
-\bm{y}=C\bm{x}+D\bm{u}
-\end{align}
-If we have a system that is stabilizable and has fully observable states, then we are free to readily apply \gls{lqr} control on the system. Since the \gls{lqr} controller relies on full state observability, $C$ is simply an identity matrix and $\bm{y}=\bm{x}$. That is, the output of the system is simply the same as the state vector. In this case, the controller is only dependent on $A$ and $B$, which dictate the controllability of the system.
-
-In MATLAB, we can solve the \gls{lqr} problem by using the command "lqr(A,B,Q,R)". By default, this command will output a $1\times n$ vector $K$, which represents the control gain. The resulting control action is the product $u=-Kx$.
-
-\begin{example}[Reaction Control LQR]
-    A very good demonstration of the \gls{lqr} controller comes from reaction control systems. These systems often need to balance control input to minimize fuel loses while still maintaining high orientation accuracy. For this reason, LQR controllers are fairly well suited to this application. A small reaction control system using a \gls{lqr} controller is demonstrated here.
-\end{example}
-
-
-\subsection{Hamilton-Jacobi-Bellman Equation}
-To begin the mathematical formulation of the problem, we consider a problem with (in the general case) non-linear dynamics. As we have seen before, non-linear dynamics can be represented in the form:
-$$\dot{\bm{x}}=f(\bm{x},u,t),\quad \bm{x}(t_0)=\bm{x}_0$$
-We can develop some notion of optimality in this system by considering a functional which defines a `cost' for the system. This cost is defined by the system \gls{Lagrangian}, as well as a terminal cost, denoted $S$. Altogether, the total cost function is:
-$$J=\int_{t_0}^T{L(\bm{x}(\tau),u(\tau),\tau)d\tau}+S(\bm{x}(T))$$
-This looks very similar to the problems we have previously encountered in the calculus of variations, but there is a term $u(\tau)$ that is present which we cannot appropriately solve for with our currently developed methods.
-
-Of course, our goal in this problem is to find a solution that is optimal. To do so, we must define some notation for the optimal solution. 
-The optimal control vector is defined as $u^*$. We define $u^*$ as the control vector that is necessary to minimize the functional over the whole range of $t_0\leq t\leq T$. When $u^*$ is applied on the non-linear system, it produces the optimal state vector, denoted $\bm{x}^*$.
-
-To be clear, an optimal solution is one which minimizes the functional $J$. When an optimal control vector and state vector are present, the function $J$ attains a minimum value, which will be denoted $J^*$. Altogether, an optimal solution is of the form:
-$$J^*=\int_{t_0}^T{L[(\bm{x}^*(\tau),u^*(\tau),\tau)d\tau}+S(\bm{x}^*(T))$$
-In general, the value of the functional may be defined as:
-$$J=J(\bm{x}(t_0),u(t),t_0)=
-\int_{t_0}^T{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))$$
-Of course, we want to find the minimum value of this functional by selecting the appropriate function for $u$, which is the optimal control policy. This may be written:
-$$J^*(\bm{x},t)=\min_{u[t_0,T]}\left[
-\int_{t_0}^T{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))\right]$$
-
-The key insight is that we can break up the first integral into different domains, say from time $t_0$ to $t_1$ and $t_1$ to $T$ and the statement is still identical:
-$$J^*(\bm{x},t)=\min_{u[t_0,t_1]}\min_{u[t_1,T]}\left[
-\int_{t_0}^{t_1}{L(\bm{x},u,\tau)d\tau}+\int_{t_1}^{T}{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))\right]$$
-
-Any number of subdivisions is allowed, so long as the union of all the subintervals covers the whole domain of $[t_0,T]$. Notably, the future state of $\bm{x}(t)$ is only dependent on the initial condition $\bm{x}_0$  and the control input. The whole solution is uniquely determined by the initial conditions, control input and the dynamics of the system! You may think about this in the context of an ordinary differential equation. To define a trajectory, we must solve the differential equation generally (akin to understanding the dynamics) and then choose an initial condition to travel along. The control input is another factor in this problem which allows us to `steer' from an initial condition to an optimal path along the differential equation trajectory. 
-
-The big takeaway is that to find the optimal control solution, we only need to consider the initial conditions value of $\bm{x}$ and the rest of the problem is dictated as a result of this. Take a minute to consider this, as this is the key idea behind understanding \gls{lqr}. Using this idea, we can reformat the cost function into two pieces -- an initial condition part, and the rest of the trajectory, both of which should be minimized.
-$$J^*(\bm{x},t)=\min_{u[t_0,t_1]}\left[
-\int_{t_0}^{t_1}{L(\bm{x},u,\tau)d\tau}+\min_{u[t_1,T]}\int_{t_1}^{T}{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))\right]$$
-This right hand side quantity:
-$$\min_{u[t_1,T]}\int_{t_1}^{T}{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))$$
-can be replaced by $J^*(\bm{x}_1,t_1)$ for the reason previously discussed.
-$$J^*(\bm{x},t)=\min_{u[t_0,t_1]}\left[
-\int_{t_0}^{t_1}{L(\bm{x},u,\tau)d\tau}+J^*(\bm{x}_1,t_1)\right]$$
-Now, we want to find the limiting behavior of the function as the difference between $t_0$ and $t_1$ becomes small. Applying this until $\Delta t$ is infinitesimal will give the optimal control policy, $u^*$. To do this, we redefine $t_1$ as $t_0+\Delta t$:
-$$J^*(\bm{x},t)=\min_{u[t_0,t_0+\Delta t]}\left[
-\int_{t_0}^{t_0+\Delta t}{L(\bm{x},u,\tau)d\tau}+J^*(\bm{x}(t_0+\Delta t),t+\Delta t)\right]$$
-
-We may begin simplifying terms of the system to arrive at an answer. We consider the first integral:
-$$\int_{t_0}^{t_0+\Delta t}{L(\bm{x},u,\tau)d\tau}$$
-Considering the limiting behavior will be identical to the Riemann sum, the solution will look like the value at $L(\bm{x},u,\tau)$ multiplied by the integration length, $\Delta t$:
-$$L(\bm{x},\bm{u},\tau)\Delta t$$
-We can expand the term $J^*(\bm{x}(t_0+\Delta t),t_0+\Delta t)$ using a similar idea. We will only consider the first order derivative of $J^*$ as higher order terms are unimportant as $\Delta t\rightarrow0$. The process is shown graphically in \autoref{fig:J star}:\endnote{Note that this representation only shows the spatial dimension and not the temporal dimension as well for simplicity. For a full picture, imagine the time evolution of the $J^*$ function extending into 3-dimensional space. It then becomes apparent why we must also take the partial derivative with respect to time. The full picture is even more complex, as the state $\bm{x}$ is typically more than a single dimension}
+As a first step, we can model the original system using state space techniques. The equivalent first order systems take the form:
+\begin{gather}
+\dot{x}=v\\
+    \dot{v}=-\frac{c}{m}v-\frac{k}{m}x+u
+\end{gather}
+Since the system is critically damped, we find $c=2\sqrt{mk}\approx 632.46$. We can now construct the appropriate state space matrices for the system. We will take $\bm{x}=\begin{bmatrix}
+x&v
+\end{bmatrix}^T$:
+$$\bm{\dot{x}}=\begin{bmatrix}
+0&1\\-1.6&-2.53
+\end{bmatrix}\bm{x}+\begin{bmatrix}
+    0\\1
+\end{bmatrix}u$$
+As expected for a critically damped system, the eigenvalues for the system lie purely on the real axis and are identical. For our control policy, we would like to tightly regulate the position of the system, ideally to within 5 cm. Therefore, we can find this portion of the $Q$ matrix using Bryson's Rule as:
+$$Q_{11}=\frac{1}{0.05^2}$$
+Velocity is not as important, but we can arbitrarily choose that should not exceed $1$ m/s. We can therefore set this gain to 1. We follow the same methodology to design $R$, which we find as $R=\frac{1}{50^2}$. The MATLAB script is included below. The performance of the system can easily be quantified analytically. For the original systems, the eigenvalues are both at $\lambda=-1.2649$. After the application of the controller, the closed loop dynamics have eigenvalues of $\lambda=-21.397,-56.084$. We can also investigate the response to the road disturbance (as shown in \autoref{fig:road dist}) to see the same thing.
 \begin{figure}[ht]
     \centering
-
-\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
-
-\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
-%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
-
-%Curve Lines [id:da8012449531711278] 
-\draw    (160,217.06) .. controls (301.58,273.28) and (371.01,-1.58) .. (470.8,116.3) ;
-%Straight Lines [id:da18205623463104004] 
-\draw [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,draw opacity=1 ] [dash pattern={on 4.5pt off 4.5pt}]  (318.71,155.56) -- (392.32,80) ;
-\draw [shift={(355.52,117.78)}, rotate = 314.25] [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,draw opacity=1 ][fill={rgb, 255:red, 218; green, 44; blue, 0 }  ,fill opacity=1 ][line width=0.75]      (0, 0) circle [x radius= 2.01, y radius= 2.01]   ;
-\draw [shift={(318.71,155.56)}, rotate = 314.25] [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,draw opacity=1 ][fill={rgb, 255:red, 218; green, 44; blue, 0 }  ,fill opacity=1 ][line width=0.75]      (0, 0) circle [x radius= 2.01, y radius= 2.01]   ;
-%Straight Lines [id:da9534125190612921] 
-\draw [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,draw opacity=1 ]   (318.71,170.68) -- (352.52,170.68) ;
-\draw [shift={(355.52,170.68)}, rotate = 180] [fill={rgb, 255:red, 218; green, 44; blue, 0 }  ,fill opacity=1 ][line width=0.08]  [draw opacity=0] (5.36,-2.57) -- (0,0) -- (5.36,2.57) -- cycle    ;
-
-% Text Node
-\draw (480.9,102.88) node [anchor=north west][inner sep=0.75pt]    {$J^{*}$};
-% Text Node
-\draw (337.11,174.08) node [anchor=north] [inner sep=0.75pt]  [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,opacity=1 ]  {$\Delta x$};
-% Text Node
-\draw (282,142.4) node [anchor=north] [inner sep=0.75pt]  [font=\small,color={rgb, 255:red, 218; green, 44; blue, 0 }  ,opacity=1 ]  {$J^{*}( x,t_{0})$};
-% Text Node
-\draw (350.5,61.4) node [anchor=north] [inner sep=0.75pt]  [font=\small,color={rgb, 255:red, 218; green, 44; blue, 0 }  ,opacity=1 ]  {$\frac{\partial J^{*}( x,t_{0})}{\partial x}$};
-
-
-\end{tikzpicture}
-    
-    \caption{Taylor Expansion of $J^*$}
-    \label{fig:J star}
+    \includegraphics[width=1\linewidth]{Images/Closed Loop LQR.png}
+    \caption{Comparison of closed and open loop responses to road disturbance}
+    \label{fig:road dist}
 \end{figure}
 
-First, we consider the value at the current state $(\bm{x},t_0)$, which can simply be written:
-$$J^*(\bm{x},t_0)$$
-Next, we consider the spatial and time derivatives of $J^*$, which will allow us to compute the new value after a shift of $\Delta t$. First considering the derivative with respect to time:
-$$\frac{\partial J^*(\bm{x},t_0)}{\partial t}$$
-This must be multiplied by the time delta to give the change over the course of $\Delta t$:
-$$\frac{\partial J^*(\bm{x},t_0)}{\partial t}\Delta t$$
-The derivative with respect to $\bm{x}$ is more complicated, since $\bm{x}$ is a vector of size $n \times 1$. The gradient operator is typically also a column vector of size $n\times1$, so it must be transposed to be compatible with matrix multiplication by $\bm{x}$. The first order value is thus given by:
-$$\left(\frac{\partial J^*(\bm{x},t_0)}{\partial \bm{x}}\right)^T\Delta \bm{x}$$
-Putting all of the pieces together, we have:
-$$J^*(\bm{x},t_0)=\min_{u[t_0,t_0+\Delta t]}\left[L(\bm{x},u,\tau)\Delta t+J^*(\bm{x},t_0)+\left(\frac{\partial J^*(\bm{x},t_0)}{\partial \bm{x}}\right)^T\Delta \bm{x}+\frac{\partial J^*(\bm{x},t_0)}{\partial t}\Delta t\right]$$
-This is a considerable simplification, as there are no longer any integrals present. There is a $J^*(\bm{x},t_0)$ present on both sides of the equation, so it can be subtracted. Finally, $\Delta t$ can be divided through the equation.
-$$0=\min_{u[t_0,t_0+\Delta t]}\left[L(\bm{x},u,\tau)+\left(\frac{\partial J^*(\bm{x},t_0)}{\partial \bm{x}}\right)^T\frac{\Delta \bm{x}}{\Delta t}+\frac{\partial J^*(\bm{x},t_0)}{\partial t}\right]$$
-At this point, we may perform a Legendre transform to make this equation amenable to further changes. Such a transformation will allow us to effectively remove the derivative and express it in terms of a Hamiltonian!
+\newpage
+\begin{matlabscript}{Shock Absorber System}
+% Car MSD model
+m = 250; k = 400; c = 2*sqrt(m*k);
 
-% use the 
+A = [0 1;-k/m -c/m]; B = [0;1]; C = [1,0]; D = 0;
 
-\subsection{The Algebraic Riccati Equation}
-At this point, we have encountered a quadratic matrix equation. This equation is quite famous, and is known as the \gls{are}. 
+Q = diag([1/(.05^2), 1]); R = 1/(60^2);
+
+% design LQR
+sys = ss(A,B,C,D);
+K = lqr(sys,Q,R);
+
+% subject both the open and closed loop to impulse:
+t = 0:0.01:5; % time vector
+u = impulse(sys, t); % open-loop impulse response
+u_cl = impulse(ss(A-B*K, B, C, D), t); % closed-loop impulse response
+
+% plot the result:
+figure;
+plot(t,u,'DisplayName', 'Open Loop')
+hold on;
+plot(t,u_cl, 'DisplayName', 'Closed Loop')
+xlabel('Time (s)');
+ylabel('Response');
+title('Impulse Response of Car MSD Model');
+legend show;
+
+%% Pt 2: sinusoidal road disturbance
+u = 0.5*sin(5*t);
+% Simulate the response to the sinusoidal input
+y_cl = lsim(ss(A-B*K, B, C, D), u, t);
+y_ol = lsim(ss(A, B, C, D), u, t);
+
+% plot the road disturbance and response:
+figure;
+plot(t, u, '--', 'DisplayName', 'Road Disturbance');
+hold on;
+plot(t, y_cl, 'DisplayName', 'Closed-Loop Response');
+plot(t, y_ol, 'DisplayName', 'Open-Loop Response');
+xlabel('Time (s)');
+ylabel('Response');
+title('Closed-Loop Response to Sinusoidal Input');
+legend show;
+\end{matlabscript}
+
+\subsection{LQR/LQI Control of Aircraft Dynamics}
+The F-16 Fighting Falcon was the first production aircraft with a fully digitial fly-by-wire system. Such a system can stabilize an aerodynamically unstable aircraft and/or increase the stability of an aircraft. In this example, we will consider the dynamics of the F-16 and develop a control algorithm for a cruise control condition. A full nonlinear simulation of the F-16 dynamics in MATLAB can be found at \cite{nguyen_another_2026}. This exercise will detail the design methodology for an \gls{lqr} and LQI controller for this aircraft system. We will spend some time studying this example to understand how controllers may be implemented in practical situations.
+
+The typical process of analysis for aircraft dynamics is to consider a linearization of the true dynamics about some equilibrium condition. Here, we will consider a climb-out condition for the aircraft. We desire that the flight computer maintains a constant pitch up attitude without any additional pilot input.
+
+We start by considering the linearization of the dynamics. Here, we will consider the longitudinal dynamics of the aircraft. Our state vector $\bm{x}$ will contain the forward velocity $u$, the angle of attack $\alpha$, the pitch rate $q$, and the pitch angle $\theta$. Our control input in this example will be the deflection of the stabilitor (the combined elevator/roll control surface at the rear of the aircraft) which is represented by $\delta_e$.
+
+\begin{exercise}
+To follow along with the example here, download the files from the cited repository and run the \verb|run_linearise.m| file in the 4th order simulink folder. Try changing the initial conditions to get different possible trim conditions.
+\end{exercise}
+
+In this example, I will provide the linearized dynamics. However, I strongly encourage the reader to see how this is done in the model. MATLAB/Simulink has some very nice tools for performing linearization of nonlinear dynamics. For the system of interest, the system dynamics are the following:
+
+$$\begin{bmatrix}
+\dot{\alpha}\\\dot{u}\\\dot{q}\\\dot{\theta}
+\end{bmatrix}=\begin{bmatrix}
+    -0.4777   &-0.0007   & 0.9632 &   0.0012\\
+    0.9453   &-0.0123 &  -0.3196 &  -9.8082\\
+   -2.7016  &  0.0000&   -0.7309       &  0\\
+         0  &       0 &   1.0000      &   0
+\end{bmatrix}\begin{bmatrix}
+{\alpha}\\{u}\\{q}\\{\theta}
+\end{bmatrix}+\begin{bmatrix}
+  -0.0010\\
+   -0.0063\\
+   -0.0844\\
+         0
+\end{bmatrix}\delta_e$$
+The eigenvalues of the linearized $A$ matrix are often used in basic analysis. For the $4\times4$ matrix describing the linearized longitudinal dynamics, there are two pairs of complex eigenvalues. If we calculate the eigenvalues for this system, we find the following:
+\begin{align}
+-0.6049 + 1.6065i\\
+ -0.6049 - 1.6065i\\
+ -0.0055 + 0.0807i\\
+ -0.0055 - 0.0807i
+\end{align}
+The system dynamics are stable, but there is an eigenvalue with a very small real part. Since the real part is so small, this mode will decay very slowly. This long term mode is known as a \textit{phugoid} mode. It is responsible for slow changes in the pitch of an aircraft. This mode is typically so slow that it is unconsciously corrected by pilots. The more quickly decaying mode is the \textit{short period} mode. When we think of the response of an aircraft to a sudden gust or control surface movement, this mode is far more apparent. In our control design, we would like to ensure our autopilot rejects external disturbances which may excite either of these modes.
+
+\subsubsection{LQR Controller Design}
+Design of the LQR controller for this system is fairly simple. Our primary regulation goal is to ensure that the pitch-up of the nose, $\theta$, remains the same. If possible, we would like to regulate the other states, but this may not be feasible using only the stabilator.
+
+\begin{exercise}
+Before developing a control law, it is good practice to ensure the system in question is controllable and observable. For the system above, ensure that it is controllable. Then, apply the controllability Grammian to check how controllable each direction is. Does control of the pitch seem feasible based on this analysis? 
+\end{exercise}
+
+Here, I have selected the following gains to place an emphasis on the control of the pitch state:
+$$\texttt{Q = diag([1,1/100,1,10]);
+R = 0.5;}$$
+The selection of those gains result in the following controller:
+$$\texttt{K = 9.5886    0.0983   -2.3552  -11.0734}$$
+While linear analysis can and should be performed on this system, we have done that in the examples throughout this chapter. Here, it is more informative to understand how we can apply this linearized control law to the nonlinear system response.
+
+\subsubsection{Nonlinear Analysis}
+After developing these control laws, it is a good idea to check our results using the full nonlinear dynamics. Often, a design can perform well on the linearized dynamics but performance is quite different when considering nonlinear effects. As such, it is always wise to ensure the controller design works well in the nonlinear environment.
+
+Let's consider our \gls{lqr} controller synthesized in the previous part. In the linearized model, we are considering deviations from the equilibrium position. When we model the nonlinear system, it is important that we add the linearization point back to the values. In our control law, we should do the following:
+$$u=-K\delta \bm{x}=-K(\bm{x}-\bm{x}_r)$$
+In code, this looks like:
+\begin{matlabscript}{}
+xr = [alpha0;V0;q0;theta0];
+
+e_ctrl = -K*(x-xr);
+% de is the linearized state, -8 deg
+de = de + (e_ctrl);
+\end{matlabscript}
+
+There are multiple ways to include the control signal. One popular method is to use an inport block in Simulink, where the control can directly be fed into the model. Another option is to run the nonlinear dynamics using a solver like $\texttt{ode45}$, and include the input $u$ directly as an input:
+\begin{matlabscript}{}
+tic; [t_CL,x_CL] = ode45(@eom_4,[0 tspan],x0,options,u0,K); toc % MATLAB
+\end{matlabscript}
+
+
+\todo{fix matlab error and finihs this}
 
 
 
-\section{LQI Control}
+\subsubsection{Addition of throttle state}
 
-Throw an integral on there for tracking things
+\subsubsection{LQI Controller Design}
 
+\todo{Finish up example}
 
+\begin{exercise}[Further Work on F-16 Controller]
+In our example here, we have only briefly touched on controller design methodologies. Below, I have listed some possible further studies that may be done for this system:
+\begin{enumerate}
+    \item Consider different possible trim conditions for the aircraft. What does cruise flight, landing, or takeoff look like? How might the controller transition the gain $K$ between these different flight envelopes. This is the topic of \textit{gain scheduling}. Try to develop a set of two or more controllers that works between different flight regimes and interpolates between gains based on some condition.
+    \item The full aircraft system includes much more than just the longitudinal dynamics. Try studying the 8th or 12th order dynamics and developing controllers for these systems.
+    \item The commanded stabilator deflection will not match the true position of the stabilator exactly. Consider adding a first or second order transfer function to model the response of the stabilator to a command signal. How does this additional delay change the response of the system? Consider adding additional delay using Pad\'e approximants.
+\end{enumerate}
 
-
-\section{Robustness}
-Uncertain parameters in MATLAB, basic synthesis of Hinf and Mu controllers
-
-\section{Other Optimal Control Problems}
-
-The \gls{lqr} controller is one case where the optimal control problem has an analytical solution. Sometimes the solution to this equation must be evaluated numerically, but there still exists a closed form solution to the problem. However, in the more general case of the optimal controllers, there is not always a closed form solution to the minimization of the functional. 
-
-\subsection{Gradient Descent}
-
-\subsection{Stochastic Methods}
-
-
-\section{Optimal Control Design Examples}
+These few examples illustrate how GNC design can become increasingly complex as we study systems in greater depth. I encourage the reader to pursue at least one of these possible challenges to learn more!
+    
+\end{exercise}
 
 \newpage
 \printendnotes
+
+
+
+% \chapter{Old LQR Chapter}\label{chap:linear quadratic}
+
+% All formulations of optimal control arise from the optimization of some cost function associated with the control problem. These controllers are often regulatory in nature, rather than being tracking algorithms. The most famous among these formulations is the \gls{lqr} controller, which will be the first optimal controller that is discussed here.
+
+% \section{LQR Control}
+% \Gls{lqr} control is a type of optimal control that is particularly well studied and used. Because of its wide use and simple interpretation, we should start our journey with optimal control here. \Gls{lqr} has come to use because it is easy to change the controller properties, it is quite intuitive, and it guarantees good phase and gain margins for the system. 
+
+
+% write a basic chapter and i will read and tell you if i am want more
+% yeas Kalmfneuan Flilutleeaur
+% bey ebye
+% The \gls{lqr} control scheme is based on the principles of optimality that we have discussed in \autoref{part: energy mech}. The \gls{lqr} controller is the optimal controller for a linear system. This is the reason that the \gls{lqr} controller is called `linear'. The \gls{lqr} controller also employs a quadratic cost function, which we will see when we derive the mathematical model of the system.
+
+% \subsection{The LQ Cost}
+% The \gls{lqr} control scheme is quite simple at its base. It has two weighting functions, $Q$ and $R$, which describe the weighting on the state and the weighting on the controller effort, respectively. $Q$ and $R$ determine the optimality conditions of the system.
+
+% \begin{example}[The simplest LQR]
+%     We can create a simple example to showcase \gls{lqr} control. Let's say you are shopping online for some M4 bolts that you need to build your new control system gadget. You look around and you find the following options as shown in \autoref{tab:LQR explained}:
+% \begin{table}[H]
+%     \centering
+%     \begin{tabular}{c|cl}
+%          Vendor&   Shipping Cost&Shipping Time\\\midrule
+%          McMasterCarr& 
+%      \$35&1 day\\
+%  Amazon& \$2&3 day\\
+%  AliExpress& Free&2 weeks
+%  \end{tabular}
+%     \caption{Shipping Time and Cost comparison}
+%     \label{tab:LQR explained}
+% \end{table}
+
+% Depending on your needs, one vendor may be better than another. If you really need to get the bolts by tomorrow, you'd be willing to pay really high shipping costs for McMasterCarr! Conversely, if want to minimize cost, AliExpress will be the optimal choice for you. Mathematically, we can represent this system with a `cost' function, $J$:
+% $$J=Q\cdot\mathrm{cost}+R\cdot\mathrm{time}$$
+% Depending on the selections of $Q$ and $R$, a different vendor will be the optimal one for you! If $Q$ is high, then there is a high cost associated with the shipping, and we should choose AliExpress to minimize this quantity.
+% \end{example}
+
+% The selection of $Q$ and $R$ is one of the most important things to keep in mind about \gls{lqr} control. Even if the controller is mathematically optimal, you still need to carefully consider the values of $Q$ and $R$ to make sure it meets your needs!
+
+% This is another reason to choose \gls{lqr}, as is that it allows for \gls{mimo} systems to be controlled more easily. In larger systems, it may be hard to fine tune the placement of the poles by hand, and changing the poles to guarantee good stability margins for a system can be quite non-intuitive. \Gls{lqr} controllers offer a solution to this dilemma by instead shifting the emphasis to selection of $Q$ and $R$ instead.
+
+% With this basic picture of the \gls{lqr} controller, we can begin formulating the controller in the more general context. We assign $Q$ to be a weighting on the state $\bm{x}$ and $R$ to be a weighting on the control input $\bm{u}$.
+
+% Since the values of $\bm{x}$ and $\bm{u}$ may take on negative values, it is best to take the square of their values in order to always get a positive result. Otherwise, negative values may give us a controller that has a negative cost. As such, we define the cost function in the following way:
+% $$J=\int_0^\infty(\bm{x}^TQ\bm{x}+\bm{u}^TR\bm{u})dt$$
+% We can recognize the quantities $\bm{x}^T\bm{x}$ and $\bm{u}^T\bm{u}$ as the matrix quadratic forms of these variables. Again, this is done to ensure that the cost function is always positive and the accumulated cost is real valued and positive (so long as $Q$ and $R$ are positive semi-definite matrices). Additionally, quadratic functions always have an absolute minimum value, which will guarantee that the \gls{lqr} controller can attain a minimization.
+
+% \subsection{Using LQR Control}
+% Before we get to the derivation of the \gls{lqr} controller in the next section, I want to show the practical implementation of the \gls{lqr} controller for state space system. I will use a \gls{lqr} controller again in the development of the inverted pendulum in \autoref{chap:inverted pendulum}.
+
+% We start with a state space model of the system, which is of the form:
+% \begin{align}
+% \dot{\bm{x}}=A\bm{x}+B\bm{u}\\
+% \bm{y}=C\bm{x}+D\bm{u}
+% \end{align}
+% If we have a system that is stabilizable and has fully observable states, then we are free to readily apply \gls{lqr} control on the system. Since the \gls{lqr} controller relies on full state observability, $C$ is simply an identity matrix and $\bm{y}=\bm{x}$. That is, the output of the system is simply the same as the state vector. In this case, the controller is only dependent on $A$ and $B$, which dictate the controllability of the system.
+
+% In MATLAB, we can solve the \gls{lqr} problem by using the command "lqr(A,B,Q,R)". By default, this command will output a $1\times n$ vector $K$, which represents the control gain. The resulting control action is the product $u=-Kx$.
+
+% \begin{example}[Reaction Control LQR]
+%     A very good demonstration of the \gls{lqr} controller comes from reaction control systems. These systems often need to balance control input to minimize fuel loses while still maintaining high orientation accuracy. For this reason, LQR controllers are fairly well suited to this application. A small reaction control system using a \gls{lqr} controller is demonstrated here.
+% \end{example}
+
+
+% \subsection{Hamilton-Jacobi-Bellman Equation}
+% To begin the mathematical formulation of the problem, we consider a problem with (in the general case) non-linear dynamics. As we have seen before, non-linear dynamics can be represented in the form:
+% $$\dot{\bm{x}}=f(\bm{x},u,t),\quad \bm{x}(t_0)=\bm{x}_0$$
+% We can develop some notion of optimality in this system by considering a functional which defines a `cost' for the system. This cost is defined by the system \gls{Lagrangian}, as well as a terminal cost, denoted $S$. Altogether, the total cost function is:
+% $$J=\int_{t_0}^T{L(\bm{x}(\tau),u(\tau),\tau)d\tau}+S(\bm{x}(T))$$
+% This looks very similar to the problems we have previously encountered in the calculus of variations, but there is a term $u(\tau)$ that is present which we cannot appropriately solve for with our currently developed methods.
+
+% Of course, our goal in this problem is to find a solution that is optimal. To do so, we must define some notation for the optimal solution. 
+% The optimal control vector is defined as $u^*$. We define $u^*$ as the control vector that is necessary to minimize the functional over the whole range of $t_0\leq t\leq T$. When $u^*$ is applied on the non-linear system, it produces the optimal state vector, denoted $\bm{x}^*$.
+
+% To be clear, an optimal solution is one which minimizes the functional $J$. When an optimal control vector and state vector are present, the function $J$ attains a minimum value, which will be denoted $J^*$. Altogether, an optimal solution is of the form:
+% $$J^*=\int_{t_0}^T{L[(\bm{x}^*(\tau),u^*(\tau),\tau)d\tau}+S(\bm{x}^*(T))$$
+% In general, the value of the functional may be defined as:
+% $$J=J(\bm{x}(t_0),u(t),t_0)=
+% \int_{t_0}^T{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))$$
+% Of course, we want to find the minimum value of this functional by selecting the appropriate function for $u$, which is the optimal control policy. This may be written:
+% $$J^*(\bm{x},t)=\min_{u[t_0,T]}\left[
+% \int_{t_0}^T{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))\right]$$
+
+% The key insight is that we can break up the first integral into different domains, say from time $t_0$ to $t_1$ and $t_1$ to $T$ and the statement is still identical:
+% $$J^*(\bm{x},t)=\min_{u[t_0,t_1]}\min_{u[t_1,T]}\left[
+% \int_{t_0}^{t_1}{L(\bm{x},u,\tau)d\tau}+\int_{t_1}^{T}{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))\right]$$
+
+% Any number of subdivisions is allowed, so long as the union of all the subintervals covers the whole domain of $[t_0,T]$. Notably, the future state of $\bm{x}(t)$ is only dependent on the initial condition $\bm{x}_0$  and the control input. The whole solution is uniquely determined by the initial conditions, control input and the dynamics of the system! You may think about this in the context of an ordinary differential equation. To define a trajectory, we must solve the differential equation generally (akin to understanding the dynamics) and then choose an initial condition to travel along. The control input is another factor in this problem which allows us to `steer' from an initial condition to an optimal path along the differential equation trajectory. 
+
+% The big takeaway is that to find the optimal control solution, we only need to consider the initial conditions value of $\bm{x}$ and the rest of the problem is dictated as a result of this. Take a minute to consider this, as this is the key idea behind understanding \gls{lqr}. Using this idea, we can reformat the cost function into two pieces -- an initial condition part, and the rest of the trajectory, both of which should be minimized.
+% $$J^*(\bm{x},t)=\min_{u[t_0,t_1]}\left[
+% \int_{t_0}^{t_1}{L(\bm{x},u,\tau)d\tau}+\min_{u[t_1,T]}\int_{t_1}^{T}{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))\right]$$
+% This right hand side quantity:
+% $$\min_{u[t_1,T]}\int_{t_1}^{T}{L(\bm{x},u,\tau)d\tau}+S(\bm{x}(T))$$
+% can be replaced by $J^*(\bm{x}_1,t_1)$ for the reason previously discussed.
+% $$J^*(\bm{x},t)=\min_{u[t_0,t_1]}\left[
+% \int_{t_0}^{t_1}{L(\bm{x},u,\tau)d\tau}+J^*(\bm{x}_1,t_1)\right]$$
+% Now, we want to find the limiting behavior of the function as the difference between $t_0$ and $t_1$ becomes small. Applying this until $\Delta t$ is infinitesimal will give the optimal control policy, $u^*$. To do this, we redefine $t_1$ as $t_0+\Delta t$:
+% $$J^*(\bm{x},t)=\min_{u[t_0,t_0+\Delta t]}\left[
+% \int_{t_0}^{t_0+\Delta t}{L(\bm{x},u,\tau)d\tau}+J^*(\bm{x}(t_0+\Delta t),t+\Delta t)\right]$$
+
+% We may begin simplifying terms of the system to arrive at an answer. We consider the first integral:
+% $$\int_{t_0}^{t_0+\Delta t}{L(\bm{x},u,\tau)d\tau}$$
+% Considering the limiting behavior will be identical to the Riemann sum, the solution will look like the value at $L(\bm{x},u,\tau)$ multiplied by the integration length, $\Delta t$:
+% $$L(\bm{x},\bm{u},\tau)\Delta t$$
+% We can expand the term $J^*(\bm{x}(t_0+\Delta t),t_0+\Delta t)$ using a similar idea. We will only consider the first order derivative of $J^*$ as higher order terms are unimportant as $\Delta t\rightarrow0$. The process is shown graphically in \autoref{fig:J star}:\endnote{Note that this representation only shows the spatial dimension and not the temporal dimension as well for simplicity. For a full picture, imagine the time evolution of the $J^*$ function extending into 3-dimensional space. It then becomes apparent why we must also take the partial derivative with respect to time. The full picture is even more complex, as the state $\bm{x}$ is typically more than a single dimension}
+% \begin{figure}[ht]
+%     \centering
+
+% \tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+% \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+% %uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+% %Curve Lines [id:da8012449531711278] 
+% \draw    (160,217.06) .. controls (301.58,273.28) and (371.01,-1.58) .. (470.8,116.3) ;
+% %Straight Lines [id:da18205623463104004] 
+% \draw [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,draw opacity=1 ] [dash pattern={on 4.5pt off 4.5pt}]  (318.71,155.56) -- (392.32,80) ;
+% \draw [shift={(355.52,117.78)}, rotate = 314.25] [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,draw opacity=1 ][fill={rgb, 255:red, 218; green, 44; blue, 0 }  ,fill opacity=1 ][line width=0.75]      (0, 0) circle [x radius= 2.01, y radius= 2.01]   ;
+% \draw [shift={(318.71,155.56)}, rotate = 314.25] [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,draw opacity=1 ][fill={rgb, 255:red, 218; green, 44; blue, 0 }  ,fill opacity=1 ][line width=0.75]      (0, 0) circle [x radius= 2.01, y radius= 2.01]   ;
+% %Straight Lines [id:da9534125190612921] 
+% \draw [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,draw opacity=1 ]   (318.71,170.68) -- (352.52,170.68) ;
+% \draw [shift={(355.52,170.68)}, rotate = 180] [fill={rgb, 255:red, 218; green, 44; blue, 0 }  ,fill opacity=1 ][line width=0.08]  [draw opacity=0] (5.36,-2.57) -- (0,0) -- (5.36,2.57) -- cycle    ;
+
+% % Text Node
+% \draw (480.9,102.88) node [anchor=north west][inner sep=0.75pt]    {$J^{*}$};
+% % Text Node
+% \draw (337.11,174.08) node [anchor=north] [inner sep=0.75pt]  [color={rgb, 255:red, 218; green, 44; blue, 0 }  ,opacity=1 ]  {$\Delta x$};
+% % Text Node
+% \draw (282,142.4) node [anchor=north] [inner sep=0.75pt]  [font=\small,color={rgb, 255:red, 218; green, 44; blue, 0 }  ,opacity=1 ]  {$J^{*}( x,t_{0})$};
+% % Text Node
+% \draw (350.5,61.4) node [anchor=north] [inner sep=0.75pt]  [font=\small,color={rgb, 255:red, 218; green, 44; blue, 0 }  ,opacity=1 ]  {$\frac{\partial J^{*}( x,t_{0})}{\partial x}$};
+
+
+% \end{tikzpicture}
+    
+%     \caption{Taylor Expansion of $J^*$}
+%     \label{fig:J star}
+% \end{figure}
+
+% First, we consider the value at the current state $(\bm{x},t_0)$, which can simply be written:
+% $$J^*(\bm{x},t_0)$$
+% Next, we consider the spatial and time derivatives of $J^*$, which will allow us to compute the new value after a shift of $\Delta t$. First considering the derivative with respect to time:
+% $$\frac{\partial J^*(\bm{x},t_0)}{\partial t}$$
+% This must be multiplied by the time delta to give the change over the course of $\Delta t$:
+% $$\frac{\partial J^*(\bm{x},t_0)}{\partial t}\Delta t$$
+% The derivative with respect to $\bm{x}$ is more complicated, since $\bm{x}$ is a vector of size $n \times 1$. The gradient operator is typically also a column vector of size $n\times1$, so it must be transposed to be compatible with matrix multiplication by $\bm{x}$. The first order value is thus given by:
+% $$\left(\frac{\partial J^*(\bm{x},t_0)}{\partial \bm{x}}\right)^T\Delta \bm{x}$$
+% Putting all of the pieces together, we have:
+% $$J^*(\bm{x},t_0)=\min_{u[t_0,t_0+\Delta t]}\left[L(\bm{x},u,\tau)\Delta t+J^*(\bm{x},t_0)+\left(\frac{\partial J^*(\bm{x},t_0)}{\partial \bm{x}}\right)^T\Delta \bm{x}+\frac{\partial J^*(\bm{x},t_0)}{\partial t}\Delta t\right]$$
+% This is a considerable simplification, as there are no longer any integrals present. There is a $J^*(\bm{x},t_0)$ present on both sides of the equation, so it can be subtracted. Finally, $\Delta t$ can be divided through the equation.
+% $$0=\min_{u[t_0,t_0+\Delta t]}\left[L(\bm{x},u,\tau)+\left(\frac{\partial J^*(\bm{x},t_0)}{\partial \bm{x}}\right)^T\frac{\Delta \bm{x}}{\Delta t}+\frac{\partial J^*(\bm{x},t_0)}{\partial t}\right]$$
+% At this point, we may perform a Legendre transform to make this equation amenable to further changes. Such a transformation will allow us to effectively remove the derivative and express it in terms of a Hamiltonian!
+
+% % use the 
+
+% \subsection{The Algebraic Riccati Equation}
+% At this point, we have encountered a quadratic matrix equation. This equation is quite famous, and is known as the \gls{are}. 
+
+
+
+% \section{LQI Control}
+
+% Throw an integral on there for tracking things
+
+
+
+
+% \section{Robustness}
+% Uncertain parameters in MATLAB, basic synthesis of Hinf and Mu controllers
+
+% \section{Other Optimal Control Problems}
+
+% The \gls{lqr} controller is one case where the optimal control problem has an analytical solution. Sometimes the solution to this equation must be evaluated numerically, but there still exists a closed form solution to the problem. However, in the more general case of the optimal controllers, there is not always a closed form solution to the minimization of the functional. 
+
+% \subsection{Gradient Descent}
+
+% \subsection{Stochastic Methods}
+
+
+% \section{Optimal Control Design Examples}
+
+
+% \newpage
+% \printendnotes
 
 
 
 % \chapter{Preliminary Mathematics for Optimal Estimation}
 \chapter{Introduction to Optimal Estimation}\label{chap:intro optimal est}
-The introduction of state space methods has given us a taste for modern control theory. However, the next few topics that we want to cover in modern estimation and control are going to require a fair bit of mathematical tools. There is an assortment of tools that we will require, most of them coming from more advanced linear algebra. Instead of interrupting every few pages to introduce new mathematics, I will consolidate most of the core ideas into this chapter so we can focus on the control theory in the following chapters. In this chapter, there will be three core topics: least squares estimation, probability theory, and Hilbert spaces. All three of these will turn out to be intimately connected and introduce us to many important ideas.
+The introduction of state space methods has given us a taste for modern control theory. However, the next few topics that we want to cover in modern estimation and control are going to require a fair bit of mathematical tools. Most of these tools come from advanced linear algebra. Instead of interrupting every few pages to introduce new mathematics, I will consolidate most of the core ideas into this chapter so we can focus on the control theory in the following chapters. In this chapter, there will be three core topics: least squares estimation, probability theory, and Hilbert spaces. All three of these will turn out to be intimately connected and introduce us to many important ideas.
 
-The connection between all of these ideas has to do with the concept of \textit{optimality}. Ultimately, we don't just want to make controllers and observers with whatever gains \textit{seem} right. While such an approach works for some problems, we often want to ensure that the amount of control that we apply is limited or that we don't consume too many valuable resources to reach an end condition. These are all ways of saying that desire optimality. Doing so will elevate our control techniques, but will require a significant development of mathematics.
+The connection between all of these ideas has to do with the concept of \textit{optimality}. Ultimately, we don't just want to make controllers and observers with whatever gains \textit{seem} right. While such an approach works for some problems, we often want to ensure that the amount of control that we apply is limited or that we don't consume too many valuable resources to reach an end condition. These are all ways of saying that we desire optimality. Doing so will elevate our control techniques, but will require a significant development of mathematics.
 
 
 \subsubsection{What is Optimality?}
@@ -1204,7 +1480,7 @@ Before we get into any mathematical analysis, I should explain exactly what is m
 
 When we discuss control systems, our idea of optimality is again somewhat distinct from our previous discussions. In optimal control, our goal is to find a solution that is optimal in regards to \textit{some objective function}. Our choice of a objective function, then, will change our solution and what we actually mean when we say our solution is \textit{optimal}. Part of our consideration is in choosing a good objective for our problem!
 
-There is another distinct difference from our earlier problems. In those problems, we relied purely on the dynamics of a system to guide our optimization. That will be part of the story, but we will have much more control with the addition of an input $u$ into the system. This gives us much more power. The result is that we need to extend our ideas from the calculus of variations into a more broad theory known as optimal control. The incorperation of control into the problem means that we need to decide the optimal action to take at every step in addition to knowing the system dynamics.
+There is another distinct difference from our earlier problems. In those problems, we relied purely on the dynamics of a system to guide our optimization. That will be part of the story, but we will have much more control with the addition of an input $u$ into the system. This gives us much more power. The result is that we need to extend our ideas from the calculus of variations into a more broad theory known as optimal control. The incorporation of control into the problem means that we need to decide the optimal action to take at every step in addition to knowing the system dynamics.
 
 To start this journey, we will first consider the topic of optimal estimation. It is slightly easier to grasp than optimal control, but the concepts will ultimately be deeply linked. We'll start at humble beginnings, with least squares estimation. Surprisingly and somewhat serendipitously, this simple start will guide us all the way to the Kalman filter and LQR controllers which are the cornerstone of optimal control. 
 
@@ -1340,7 +1616,7 @@ To understand the Kalman Filter, we ultimately need to understand some basic sta
 A  variable whose values are random but whose statistical distribution is known.
 \end{definition}
 
-The use of random variables in our systems to model noise allows us to apply the toolset of probability and statistics to analyze systems. Statistics has many tools to analyze systems of random variables which will be very useful in the development of the optimal estimator. To understand the mathematics of optimal estimators, we need to briefly discuss some of the statistical methods that are used.
+The use of random variables in our systems to model noise allows us to apply the tool set of probability and statistics to analyze systems. Statistics has many tools to analyze systems of random variables which will be very useful in the development of the optimal estimator. To understand the mathematics of optimal estimators, we need to briefly discuss some of the statistical methods that are used.
 
 The reader has likely seen many of these statistical ideas, but they may not have been presented in the case of continuous variables. In such cases, it may be good to try and show how you can recover the discrete case from what is shown here!
 
@@ -2831,7 +3107,7 @@ While it is important to be able to derive the various different Kalman filterin
 
 The following examples will use MATLAB/Simulink. Most of the results can be replicated in Python, but I am not aware of any simple replacement for Simulink. Most of the functionality can be replicated with code only, but Simulink design does prove to be useful for more complex models.
 
-\subsubsection{MATLAB-Based Discrete Kalman Filter}
+\subsection{MATLAB-Based Discrete Kalman Filter}
 Let's consider a simple discrete time system modeling a mass spring damper. We can set up a simple state space as follows:
 \begin{matlabscript}{State Space}
 % set up the state space:
@@ -2912,7 +3188,7 @@ After running the filter, we can plot the outputs. For a well designed filter, w
 In typical analysis, we look at internal metrics of the filter because the true state of the system is not known. A common system metric is the measurement innovation of the filter at each step.
 
 
-\subsubsection{Steady State Kalman Filtering}
+\subsection{Steady State Kalman Filtering}
 For this problem, we will create a steady state filter for the discrete time system in the problem above to see the difference in performance (both computationally and in terms of filter outcomes). Since our state space is the same as the previous problem, we will only show the additions to the code. First, we establish the steady state Kalman gain of the system:
 \begin{matlabscript}{}
 % compute the steady state filter error covariance and Observer gain:
@@ -2952,7 +3228,7 @@ We can compare the estimate of the steady state filter against the standard filt
 For this $2\times2$ state space, the steady state filter computes its estimate in roughly one half to one third the time of the standard Kalman filter in MATLAB. Larger state spaces will benefit much more from the precomputation. Altogether, matrix inversions and multiplications in the standard filter create $\mathcal{O}(n^3+m^3)$ operations at each step (where $n$ is the size of the state $\bm{x}$ and $m$ the size of the measurement). For the steady state filter, we only need matrix multiplication and has time complexity of $\mathcal{O}(n^2+nm)$. We will see even greater improvements as the matrices become larger.
 
 
-\subsubsection{Steady State Kalman Filtering with Control (Simulink)}
+\subsection{Steady State Kalman Filtering with Control (Simulink)}
 
 
 \newpage

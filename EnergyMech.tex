@@ -2733,20 +2733,19 @@ $$L(\bm{q},\bm{\dot{q}})$$
 Using the Legendre transform, we can transform $\bm{\dot{q}}$ into a new variable. We replace $f$ with $L$ and $x$ with $\bm{\dot{q}}$ in \eqautoref{eq:legendre} to get the following:
 $$L^*\left(\frac{\partial L}{\partial \dot{q}^j}\right)=\frac{\partial L}{\partial \dot{q}^j}\dot{q}^j-L(\bm{q},\bm{\dot{q}})$$
 We can recognize that the term $\frac{\partial L}{\partial \dot{q}}$ is the \gls{gen momentum} that we have just described. We can simplify the equation by calling this term $p_j$. We will also denote $L^*$ as $\mathcal{H}$:
-$$\mathcal{H}(\bm{q},\bm{p})=p_j\dot{q}^j-L(\bm{q},\bm{\dot{q}})$$
-As we have done in the previous chapter, the combination of the covariant and contravariant indices implies a summation between the generalized momentum and the generalized velocity. In the standard notation, we would include the sum over $j$ in the \gls{Hamiltonian}:\endnote{From this point on, I will assume the reader is familiar with the Einstein summation notation. The summation will be implied by the presence of covariant and contravariant quantities.}
 \begin{gather}
-\color{boxBlue}\boxed{\color{black}\mathcal{H}(\bm{q},\bm{p})=\sum_j p_j\dot{q}_j-L}\\
+\color{boxBlue}\boxed{\color{black}\mathcal{H}(\bm{q},\bm{p})=p_j\dot{q}^j-L(\bm{q},\bm{\dot{q}})}\\
 \color{boxBlue}\text{Hamiltonian}
 \end{gather}
-We can notice that the expression for the \gls{Hamiltonian} still has $\dot{q}_j$ in it, so we still need an expression for the generalized velocities. However, we no longer need to take the derivative with respect to this term, so we have reduced the order of the differential equation. By the guarantees of the Legendre transformation, we have also made sure that all of the relevant information in the system is still present!
+As we have done in the previous chapter, the combination of the covariant and contravariant indices implies a summation between the generalized momentum and the generalized velocity. \endnote{From this point on, I will assume the reader is familiar with the Einstein summation notation. The summation will be implied by the presence of covariant and contravariant quantities.} We can notice that the expression for the \gls{Hamiltonian} still has $\dot{q}_j$ in it, so we still need an expression for the generalized velocities in order to construct the \gls{Hamiltonian}. However, we no longer need to take the derivative with respect to this term, so we have reduced the order of the differential equation. By the guarantees of the Legendre transformation, we have also made sure that all of the relevant information in the system is still present!
 
 \section{The Hamiltonian as Total Energy}
 In the introduction to this section, I mentioned that the \gls{Hamiltonian} has an interpretation as the total energy of the system. Remember that we define the \gls{Hamiltonian} as:
 $$\mathcal{H}(\bm{q},\bm{p})=p_j\dot{q}^j-L(\bm{q},\bm{\dot{q}})$$
 And the generalized momentum is the partial derivative of the \gls{Lagrangian} with respect to the generalized velocity. Since our potential only depends on the generalized positions (and not their velocities), we could rewrite the equation above as:
 $$\mathcal{H}(\bm{q},\bm{p})=\frac{\partial T}{\partial \dot{q}^j}\dot{q}^j-(T-V)$$
-From here, we simply need to reduce the summation term.
+From here, we simply need to reduce the summation term in order to find the interpretation of the \gls{Hamiltonian}.
+\newpage
 \begin{exercise}
 Show that the term $\frac{\partial T}{\partial \dot{q}^j}\dot{q}^j$ reduces to $2T$. Start with the cartesian system, and then prove the result in general (Euler’s Homogeneous Function Theorem will help).
 \end{exercise}
@@ -2776,12 +2775,12 @@ The last two equations have already been discussed. They say that the \gls{Hamil
 \begin{gather}
 \color{boxBlue}\boxed{
 \begin{array}{c}\color{black}
-     \dot{q}^j=\dfrac{\partial \mathcal{H}}{\partial p_j}\\\\
+     \dot{q}^j=\dfrac{\partial \mathcal{H}}{\partial p_j}\\[4ex]
      \color{black}
   \dot{p}_j=-\dfrac{\partial \mathcal{H}}{\partial q_j}
 \end{array}
 }\\
-\color{boxBlue}\mathrm{Hamiltonian \ EOM's}
+\color{boxBlue}\text{Hamilton's Equations}
 \end{gather}
 
 \section{Why the Hamiltonian?}
@@ -2828,11 +2827,11 @@ $$\nabla\cdot\bm{v}=0$$
 Remember that such an expression really means that:
 $$\frac{\partial v^x}{\partial x}+\frac{\partial v^y}{\partial y}+\frac{\partial v^z}{\partial z}=0$$
 Very surprisingly, a collection of particles in phase space will also be an incompressible flow! Because phase space is not physical, it is somewhat difficult to get an intuitive feel for this amazing fact.\endnote{Unless we were to consider the implications in quantum mechanics, in which Liouville's theorem can prove the conservation of quantum states. But it is best to not convolute our discussion here with this fact. For further information, \textit{quantum incompressibility} is a good search term.} The result is very simple to show mathematically, though. Remember that we were able to cast Hamilton's equations into an autonomous differential equation:
-$$\bm{\dot{x}}=\bm{h}(\bm{x})=\left(\frac{\partial\mathcal{H}}{\partial p},-\frac{\partial\mathcal{H}}{\partial q}\right)$$
-Since the phase space is $2n$-dimensional, $\bm{x}$ can be viewed as the velocity field of a two dimensional fluid. We can easily check that it is incompressible:
-$$\nabla\cdot\bm{\dot{x}}=\frac{\partial \dot{q}}{\partial q}+\frac{\partial \dot{p}}{\partial p}=\frac{\partial}{\partial q}\frac{\partial\mathcal{H}}{\partial p}-\frac{\partial}{\partial p}\frac{\partial\mathcal{H}}{\partial q}$$
+$$\bm{\dot{z}}=\bm{h}(\bm{z})=\left(\frac{\partial\mathcal{H}}{\partial p},-\frac{\partial\mathcal{H}}{\partial q}\right)$$
+Since the phase space is $2n$-dimensional, $\bm{\dot{z}}$ can be viewed as the velocity field of a two dimensional fluid. We can easily check that it is incompressible:
+$$\nabla\cdot\bm{\dot{z}}=\frac{\partial \dot{q}}{\partial q}+\frac{\partial \dot{p}}{\partial p}=\frac{\partial}{\partial q}\frac{\partial\mathcal{H}}{\partial p}-\frac{\partial}{\partial p}\frac{\partial\mathcal{H}}{\partial q}$$
 As we know, the order in which we do a partial derivative does not matter. Thus, this expression is equivalently:
-$$\nabla\cdot\bm{\dot{x}}=\frac{\partial^2\mathcal{H}}{\partial p\partial q}-\frac{\partial^2\mathcal{H}}{\partial p\partial q}=0$$
+$$\nabla\cdot\bm{\dot{z}}=\frac{\partial^2\mathcal{H}}{\partial p\partial q}-\frac{\partial^2\mathcal{H}}{\partial p\partial q}=0$$
 This result is known as \textit{Liouville's Theorem}\footnote{Joseph Liouville, 19th century French mathematician and physicist.}. The fact that the phase space flow is incompressible is a very interesting fact. The statement of Liouville's theorem is also very general. It holds true even when the Hamiltonian is time varying and forces are non-conservative. It only relies on the fact that Hamilton's equations are true. 
 
 \subsubsection{Implications of Liouville's Thoerem}
@@ -2846,10 +2845,10 @@ The implications for 6-\gls{dof} modeling are not quite as profound, but they ar
 
 One of our final steps in building our foundation of classical mechanics will allow us to tie together our many ideas. The fact that the \gls{Hamiltonian} evolves as an incompressible fluid signals that there is some underlying geometric structure to phase space. To begin the discussion of that structure, we will need to study the \textit{symplectic geometry} of \gls{Hamiltonian} systems.
 
- \section{Symplectic Geometry}
+ \section{Symplectic Geometry}\label{sec:sym geo hamiltonian chap}
 
 Symplectic geometry is the natural geometry of the equations of motion in \gls{Hamiltonian} mechanics. To see how this structure emerges, let's once again consider the autonomous form of Hamilton's equations:
-$$\bm{\dot{x}}=\bm{h}(\bm{x}),\quad\bm{x}=(\bm{q,p})$$
+$$\bm{\dot{z}}=\bm{h}(\bm{z}),\quad\bm{z}=(\bm{q,p})$$
  We have already identified each individual component of this equation:
 \begin{gather}
 \bm{\dot{q}}=\bm{f}(\bm{q},\bm{p})=\dfrac{\partial \mathcal{H}}{\partial \bm{p}}\\\\
@@ -2865,14 +2864,14 @@ $$\begin{bmatrix}
 From here, we can pull out a matrix term to make both of the partial derivatives positive. Doing so will let us write out the RHS term as a gradient term multiplied by some matrix. Because the gradient also has flipped the arrangement of the partial derivatives, the resulting matrix will be off-diagonal (skew):
 $$\underbrace{\begin{bmatrix}
 \bm{\dot{q}}\\\bm{\dot{p}}
-\end{bmatrix}}_{\bm{\dot{x}}}=\underbrace{\begin{bmatrix}
+\end{bmatrix}}_{\bm{\dot{z}}}=\underbrace{\begin{bmatrix}
     0&I\\-I&0
 \end{bmatrix}}_J\underbrace{\begin{bmatrix}
 \frac{\partial \mathcal{H}}{\partial \bm{q}}\\[3pt]
 \frac{\partial \mathcal{H}}{\partial \bm{p}}
-\end{bmatrix}}_{\nabla_{\bm{x}}\mathcal{H}}$$
+\end{bmatrix}}_{\nabla_{\bm{z}}\mathcal{H}}$$
 Here, the matrix $J$ is of size $2n\times2n$, where $\bm{p}$ and $\bm{q}$ are both of size $n$. We may write this equation more simply as:
-$$\bm{\dot{x}}=J\nabla_{\bm{x}}\mathcal{H}$$
+$$\bm{\dot{z}}=J\nabla_{\bm{z}}\mathcal{H}$$
 The matrix $J$ is called a \textit{symplectic} matrix. This matrix structure encodes the geometry of the equations of motion. All of the nice features of the \gls{Hamiltonian} seen so far (and to be seen in the future) are neatly expressed in this equation. The symplectic matrices have interesting properties which are explored in the next exercise.
 \begin{exercise}
 Prove that the matrix $J$ has the following properties:
@@ -2883,14 +2882,29 @@ Prove that the matrix $J$ has the following properties:
 \end{enumerate}
 \end{exercise}
 
-The last definition that we need is that a matrix $P$ will be symplectic if it satisfies the following relationship:
+\subsubsection{Hamiltonian Matrices}
+We define a \textit{Hamiltonian matrix} as a matrix $A$ where the product:
+$$(JA)=(JA)^T$$
+We see these matrices arise in our study of optimal control theory. A good exercise is to derive the general form of this $A$ matrix. Without loss of generality, we assume that $A$ is of the form:
+$$A=\begin{bmatrix}
+    a&b\\c&d
+\end{bmatrix}$$
+\begin{exercise}
+From the definition of $A$ and $J$, find the necessary conditions on the matrix $A$ (assuming it's components are real-valued) to satisfy the condition given above.
+\end{exercise}
+
+The matrix $A$ ends up being traceless. It's specific structure also means that the characteristic polynomial of $A$ is even. As a result, if $\lambda$ is an eigenvalue of $A$, then $-\lambda$, $\bar{\lambda}$, and $-\bar{\lambda}$ will also all be eigenvalues. The matrix $A$ is said to be the \textit{generator} of symplectic flow. We will see this concept arise again in \autoref{chap:lie theory}.
+
+As a final step, we can take the matrix exponential of the matrix $A$, given by $M=e^{At}$ (the matrix exponential is discussed in depth in the following parts of this book). The matrix $M$ is symplectic and satisfies the following relationship:
+$$M^TJM=J$$
+More generally, we can use this relationship to determine if any matrix $P$ is symplectic. $P$ will be symplectic if it satisfies the following relationship:
 $$P^TJP=J$$
 \subsubsection{Louiville's Theorem Revisited}
 The symplectic matrix really describes the evolution of phase space quantities. It tells us that the flow of these differential equations is generated by a sort of `rotation' of the Hamiltonian. This structure is very apt for exploring geometric properties. As one example, we can easily understand Louiville's theorem in this framework. One clue is that the determinant of $J$ is 1. This means that the transformation $J$ is indeed volume preserving at each point in space. We can check the divergence of $\bm{\dot{x}}$ as well:
 $$\nabla_{\bm{x}}\cdot\bm{\dot{x}}=J\nabla_{\bm{x}}\mathcal{H}$$
 \todo{finish dis shit}
 
-\subsubsection{Quadratic Hamiltonians}
+\subsubsection{Quadratic Hamiltonians}\label{sec:quad hamiltonian}
 Let's imagine a system which is quadratic in the position and momenta. Such a system can be represented as:
 $$\mathcal{H}=\frac{1}{2}\bm{x}^TM\bm{x}$$
 Here, $M$ is a weighting matrix on the terms of $\bm{x}$. It allows us to construct a generic quadratic \gls{Hamiltonian}. Let's compute the gradient for this expression:
@@ -2907,28 +2921,27 @@ In the case of the quadratic \gls{Hamiltonian}, the solution is simple and we ma
 Show that the matrix $e^{JMt}$ is symplectic.
 \end{exercise}
 
-
 Often, we care about tracking how certain \textit{functions} change in a symplectic geometry. Just like the transformation of the coordinates themselves, there is a nice structural tool which will allow us to do this. To begin the discussion of that structure, it will be wise to reformulate \gls{Hamiltonian} dynamics in terms of \textit{Poisson brackets}.
 
 \section{Poisson Brackets}
 Poisson\footnote{Sim\'eon Denis Poisson, 19th century mathematician and physicist.} brackets are not only a nice way of simplifying the notation of Hamiltonian dynamics, but will have an explicit relationship to the geometry of dynamical systems. Here, we will just provide an overview of how the Poisson bracket works, and how we may rewrite some of our equations using it. Later, we will explore its geometric meaning more deeply.
 
 The basic idea is to consider quantities which are functions of some variables in the state space. For example, the kinetic energy of the system is a function of the momentum, typically given as:
-$$T(\bm{p})=\frac{\bm{p}^T\bm{p}}{2m}$$
-As we often see, potential functions depend on the locations $q$. We can also imagine general functions of both position and momentum. These general functions will be called $F(q,p)$. We can compute the time derivative of an arbitrary function $F$. The following expression can be generalized to our standard $j$ number of positions and momenta with a sum over $j$ on the RHS of the equation.
-$$\dot{F}=\frac{\partial F}{\partial {q}}\dot{q}+\frac{\partial F}{\partial p}\dot{p}$$
-It should be fairly obvious that we can use Hamilton's equations of motion for $\dot{q}$ and $\dot{p}$ to make some further progress here:
-$$\dot{F}=\frac{\partial F}{\partial {q}}\frac{\partial \mathcal{H}}{\partial {p}}-\frac{\partial F}{\partial p}\frac{\partial \mathcal{H}}{\partial {q}}$$
-This type of structure where we do a subtraction like $AB-BA$ are special. We call them \textit{commutators} and they will become important later. Poisson noticed this type of structure occurred very often. He gave it a special notation called a Poisson bracket:
-$$\{F,G\}=\frac{\partial F}{\partial {q}}\frac{\partial G}{\partial {p}}-\frac{\partial F}{\partial p}\frac{\partial G}{\partial {q}}$$
-We will later see that the Poisson bracket has the same properties as a Lie bracket. For our purposes now, it will suffice to say that the Poisson bracket has the following properties:
+$$T(\bm{p})=\frac{\bm{p}^2}{2m}$$
+As we often see, potential functions depend on the locations $q$. We can also imagine general functions of both position and momentum. These general functions will be called $F(\bm{q},\bm{p})$. We can compute the time derivative of an arbitrary function $F$. 
+$$\dot{F}=\frac{\partial F}{\partial {q}^j}\dot{q}^j+\frac{\partial F}{\partial p_j}\dot{p}_j$$
+It should be fairly obvious that we can use Hamilton's equations of motion for $\dot{q}^j$ and $\dot{p}_j$ to make some further progress here:
+$$\dot{F}=\frac{\partial F}{\partial {q}^j}\frac{\partial \mathcal{H}}{\partial {p}_j}-\frac{\partial F}{\partial p_j}\frac{\partial \mathcal{H}}{\partial {q}^j}$$
+This type of structure where we do a subtraction like $AB-BA$ is special. We call them \textit{commutators} and they will become important later. Poisson noticed this type of structure occurred very often. He gave it a special notation and called it a Poisson bracket:
+$$\{F,G\}=\frac{\partial F}{\partial {q}^j}\frac{\partial G}{\partial {p}_j}-\frac{\partial F}{\partial p_j}\frac{\partial G}{\partial {q}^j}$$
+We will later see that the Poisson bracket has the same properties as a \textit{Lie bracket}. For our purposes now, it will suffice to say that the Poisson bracket has the following properties:
 \begin{itemize}
     \item It is antisymmetric: $\{F,G\}=-\{G,F\}$
     \item It is a linear operator: $\{cF,G\}=c\{F,G\}$
     \item It obeys the Leibniz rule: $\{AB,C\}=B\{A,C\}+A\{B,C\}$
 \end{itemize}
 
-We can apply this notation in practice to see its immediate use. Consider the following statement:
+We can apply this notation in practice to see its immediate use. Consider the following statement:\endnote{In this particular exercise, we are considering the one dimensional case so the indices and boldface notation has been dropped}
 $$\dot{q}=\{q,\mathcal{H}\}$$
 This is really an expression of one of Hamilton's equations of motion. Let's expand it out to see that this is in fact true:
 $$\dot{q}=\frac{\partial q}{\partial {q}}\frac{\partial \mathcal{H}}{\partial {p}}-\frac{\partial q}{\partial p}\frac{\partial \mathcal{H}}{\partial {q}}$$
@@ -2938,9 +2951,9 @@ $$\dot{q}=\frac{\partial \mathcal{H}}{\partial {p}}$$
 Show that $\dot{p}=\{p,\mathcal{H}\}$ produces the correct equation of motion.
 \end{exercise}
 \begin{exercise}[Poisson Bracket Derivatives]
-Show that the following is true$$\{F(q,p),p_i\}=\frac{\partial F(q,p)}{\partial q^i}$$
+Show that the following is true$$\{F(\bm{q},\bm{p}),p_i\}=\frac{\partial F(\bm{q},\bm{p})}{\partial q^i}$$
 It will also be useful to try and show what the converse of this statement results in:
-$$\{F(q,p),q^i\}=\ ?$$
+$$\{F(\bm{q},\bm{p}),q^i\}=\ ?$$
 \end{exercise}
 
 \begin{exercise}[Poisson Bracket Properties]
@@ -2951,7 +2964,6 @@ Now, consider a system with $j$ terms, $q^j$ and $p_j$. Show the following are t
     \item $\{q^i,p_j\}=\delta_{ij}$
 \end{itemize}
 \end{exercise}
-
 The Poisson bracket proves useful for a few other things. For a function $F$ that has no explicit time dependence, $F$ will be a constant of motion when the Poisson bracket between $F$ and $\mathcal{H}$ vanishes:
 $$\{F,\mathcal{H}\}=0\Leftrightarrow F\text{ is a conserved quantity}$$
 \subsubsection{Rigid Body Dynamics with Poisson Brackets}
@@ -2983,11 +2995,11 @@ Canonical transformations have an importance that is two-fold for our purposes. 
 \draw [shift={(280,110)}, rotate = 90] [fill={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.08]  [draw opacity=0] (7.14,-3.43) -- (0,0) -- (7.14,3.43) -- cycle    ;
 
 % Text Node
-\draw (163,89.5) node [anchor=east] [inner sep=0.75pt]    {$\mathcal{H}( q,p)$};
+\draw (163,89.5) node [anchor=east] [inner sep=0.75pt]    {$\mathcal{H}(\bm{q},\bm{p})$};
 % Text Node
 \draw (264,82) node [anchor=north west][inner sep=0.75pt]   [align=left] {EOM};
 % Text Node
-\draw (165,179.5) node [anchor=east] [inner sep=0.75pt]    {$\mathcal{H} '( Q,P)$};
+\draw (165,179.5) node [anchor=east] [inner sep=0.75pt]    {$\mathcal{H} '(\bm{Q},\bm{P})$};
 % Text Node
 \draw (194,72) node [anchor=north west][inner sep=0.75pt]   [align=left] {hard!};
 % Text Node
@@ -3003,8 +3015,8 @@ Canonical transformations have an importance that is two-fold for our purposes. 
     \caption{Canonical Transformation}
     \label{fig:canonical}
 \end{figure}
-A canonical transformation is more powerful than a transformation of coordinates in the \gls{Lagrangian}. In \gls{Lagrangian} mechanics, we often transformed or chose variables to make a problem simpler. Those types of transformations are called \textit{point transformations}. While these types of transformations are useful, the \gls{Hamiltonian} formulation sees further benefits from transformations. Part of the reason for this is that cyclic coordinates are more natural in the \gls{Hamiltonian} formulation. As we saw previously, when a coordinate is cyclic, the generalized velocity is not necessarily a constant of motion. The associated momentum, however, is. Because of this, it is simple to find solutions to Hamilton's equations when the coordinates are cyclic. Supposing that some $q^i$ is cyclic, the associated momentum is a constant $\alpha_i$. Therefore, $\dot{q}^i$ is another constant $\beta_i$ and the solution of the system is trivial:
-$$q_i=\beta_it+C$$
+A canonical transformation is more powerful than a transformation of coordinates in the \gls{Lagrangian}. In \gls{Lagrangian} mechanics, we often transformed or chose variables to make a problem simpler. Those types of transformations are called \textit{point transformations}. While these types of transformations are useful, the \gls{Hamiltonian} formulation sees further benefits from transformations. Part of the reason for this is that cyclic coordinates are more natural in the \gls{Hamiltonian} formulation. As we saw previously, when a coordinate is cyclic, the generalized velocity is not necessarily a constant of motion. The associated momentum, however, is. Because of this, it is simple to find solutions to Hamilton's equations when the coordinates are cyclic. Supposing that some $q^i$ is cyclic, the associated momentum is a constant $\alpha_i$. Therefore, $\dot{q}^i$ is another constant $\beta^i$ and the solution of the system is trivial:
+$$q^i=\beta^it+C$$
 Here, $C$ is some constant dictated by the initial configuration of the system. The goal of canonical transformations is often to simplify our system so the dynamics can be expressed in this trivial form. These canonical transformations also preserve phase space geometry, so important properties like incompressible phase space flow are preserved. Additionally, we require that the Poisson bracket remains the same under such a transformation. For this reason, we have to simultaneously change both the position and momentum coordinates in order to perform a canonical transformation.
 
 \subsubsection{The Transformation Equations}
@@ -3107,8 +3119,6 @@ Simple dynamics \& simulation & Complex dynamics and constraints & Optimization 
 
 \subsubsection{Further Reading}
 Understanding the principles of Hamiltonian mechanics deeply requires significant development that requires further study. There are a few sources which I highly recommend for further study of these ideas. In my opinion, the best source is \cite{arnold_mathematical_1989}. This text does a deep dive on the mathematical foundations of both \gls{Lagrangian} and \gls{Hamiltonian} mechanics while also remaining surprisingly accessible. Do not be dissuaded by the fact that this book is a `graduate text in mathematics', I have found it surprisingly readable for someone in the target audience of this book.
-
-\todo{Use boldface when vector symbols in equations for this section}
 
 \todo{Replace $x$ with $z$ in this chapter for the autonomous}
 \todo{Hamiltonian Matrix}

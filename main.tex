@@ -163,6 +163,7 @@
 
 % autoref names
 \newcommand{\lstnumberautorefname}{Script}
+\newcommand{\tcbcounterautorefname}{Script}
 \renewcommand{\chapterautorefname}{Chapter}
 \renewcommand{\sectionautorefname}{Section}
 \newcommand{\corollaryautorefname}{Corollary}
@@ -256,7 +257,7 @@
 % Code Listings for MATLAB / Python 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newtcblisting{matlabscript}[1]{% 
+ \newtcblisting{matlabscript}[1]{% 
   listing engine=minted,
   listing only,
   breakable,
@@ -277,6 +278,7 @@
     % left gray bar
     \begin{tcbclipinterior}
       \fill[gray!20!white] (frame.south west) rectangle ([xshift=18pt]frame.north west);
+
     \end{tcbclipinterior}
     % language badge
     \node[
@@ -288,7 +290,7 @@
       fill=matcolor!30
     ] at ([xshift=-4pt,yshift=-4pt]frame.north east) {MATLAB}; % Hardcoded label
   }
-}
+} 
 
 \newtcblisting{pythonscript}[1]{%
   listing engine=minted,
@@ -323,6 +325,11 @@
     ] at ([xshift=-4pt,yshift=-4pt]frame.north east) {Python}; % Badge text fixed
   }
 }
+
+% Define a dedicated float environment for scripts
+\newfloat{scriptfloat}{ht}{los}[chapter]
+\floatname{scriptfloat}{Script}
+\newcommand{\scriptfloatautorefname}{Script} % Tells \autoref to say "Script"
 
 \lstMakeShortInline[style=Matlab-editor]"
 
